@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 // Lingkaran kecil yang mengikuti mouse dan membesar di atas link / tombol.
 // Hanya di perangkat dengan mouse; kursor bawaan tetap ada (nggak disembunyikan).
 export default function CursorFollower() {
-  const reduce = useReducedMotion();
+  const reduce = false; // full animasi apa pun setting OS
   const [enabled, setEnabled] = useState(false);
   const [hover, setHover] = useState(false);
   const [visible, setVisible] = useState(false);

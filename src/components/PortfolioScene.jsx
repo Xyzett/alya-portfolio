@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { cubicBezier, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { cubicBezier, motion, useMotionValue, useTransform } from "framer-motion";
 import { projects } from "../data.js";
 
 const WORD = "PORTOFOLIO";
@@ -56,7 +56,7 @@ export default function PortfolioScene({ count }) {
   const wordRef = useRef(null);
   const holeRef = useRef(null);
   const baseRef = useRef(null);
-  const reduce = useReducedMotion();
+  const reduce = false; // full animasi apa pun setting OS
 
   const enter = useMotionValue(0); // 0..1 waktu judul naik ke tengah layar
   const dive = useMotionValue(0); // 0..1 sepanjang efek

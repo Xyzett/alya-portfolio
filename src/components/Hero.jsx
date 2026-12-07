@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { profile, socials } from "../data.js";
 import { Icon, NameCursor } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
@@ -54,7 +54,7 @@ function StackCard({ card, delay, reduceMotion, mouseX, mouseY, depth }) {
 
 export default function Hero() {
   const sceneRef = useRef(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = false; // full animasi apa pun setting OS
 
   // 0 = hero penuh di layar, 1 = hero sudah lewat ke atas. Balik scroll = balik ke awal.
   const { scrollYProgress: p } = useScroll({ target: sceneRef, offset: ["start start", "end start"] });

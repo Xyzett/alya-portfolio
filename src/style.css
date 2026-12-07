@@ -2162,20 +2162,6 @@ main {
   }
 }
 
-/* "Kurangi animasi" aktif (mis. Animation effects Windows mati): animasi halus tetap jalan,
-   cuma gerakan geser/zoom besar yang dimatikan. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation-duration: 60s;
-  }
-
-  .reveal,
-  .gallery-item {
-    translate: none !important;
-    scale: none !important;
-  }
-}
-
 /* ============ Portofolio: judul 3D, nempel di tengah, lalu masuk lewat huruf O ============ */
 /* --pf-h = tinggi blok judul (diisi dari JS). Panjang scroll efek = 130vh (samain dengan DIVE di JSX) */
 .pf-scene {
