@@ -1708,11 +1708,11 @@ main {
 }
 
 /* ============ Portofolio: judul 3D, nempel di tengah, lalu masuk lewat huruf O ============ */
-/* --pf-h = tinggi blok judul (diisi dari JS). Panjang scroll "masuk huruf" = 70vh (samain dengan DIVE di JSX) */
+/* --pf-h = tinggi blok judul (diisi dari JS). Panjang scroll efek = 130vh (samain dengan DIVE di JSX) */
 .pf-scene {
   position: relative;
   padding-top: 112px; /* ruang navbar */
-  height: calc(112px + var(--pf-h, 320px) + 70vh);
+  height: calc(112px + var(--pf-h, 320px) + 130vh);
   overflow-x: clip;
   z-index: 2; /* huruf yang lagi di-zoom lewat di atas kartu (transparan, nggak ngalangin klik) */
   pointer-events: none;
@@ -1771,11 +1771,100 @@ main {
   animation: cue-bounce 1.6s ease-in-out infinite;
 }
 
-/* kartu mulai 14vh di bawah judul yang lagi nempel, lalu naik nutupin bekasnya selama masuk huruf (70vh = DIVE) */
+/* kartu nunggu di balik lorong waktu; pas kilat putihnya hilang, tab-nya sudah di ±110px dari atas layar */
 .work-body {
   position: relative;
   padding-top: 0;
-  margin-top: calc(14vh - 70vh);
+  margin-top: calc(110px - 57.8vh - var(--pf-h, 320px) / 2);
+}
+
+/* ---- Lorong waktu (setelah masuk lubang huruf O) ---- */
+.tt {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0, var(--bg) 45%, #e4e9f4 100%);
+}
+
+/* bayangan pinggir biar kerasa dalam */
+.tt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(20, 35, 75, 0.18) 100%);
+}
+
+.tt-rays,
+.tt-ring,
+.tt-core,
+.tt-chip-pos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+/* garis kecepatan dari titik tengah */
+.tt-rays {
+  width: 160vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -80vmax;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(20, 35, 75, 0.42) 0deg 0.35deg, transparent 0.35deg 4.6deg);
+  -webkit-mask: radial-gradient(circle, transparent 6%, #000 22%, #000 46%, transparent 70%);
+  mask: radial-gradient(circle, transparent 6%, #000 22%, #000 46%, transparent 70%);
+}
+
+/* cincin berbentuk huruf O yang melesat ke arah kamera */
+.tt-ring {
+  width: 44vmin;
+  height: 58vmin;
+  margin: -29vmin 0 0 -22vmin;
+  border: 3px solid var(--navy);
+  border-radius: 48% / 42%;
+  box-shadow: 0 0 0 1px rgba(47, 75, 143, 0.25), inset 0 0 24px rgba(47, 75, 143, 0.18);
+}
+
+.tt-ring:nth-child(even) {
+  border-color: var(--navy-2);
+  border-width: 2px;
+}
+
+/* cahaya di ujung lorong */
+.tt-core {
+  width: 22vmin;
+  height: 22vmin;
+  margin: -11vmin 0 0 -11vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, #fff 22%, rgba(47, 75, 143, 0.28) 48%, transparent 70%);
+}
+
+/* nama project yang lewat */
+.tt-chip-pos {
+  width: 0;
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tt-chip {
+  flex: none;
+  padding: 8px 16px;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(20, 35, 75, 0.12);
+}
+
+.tt-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #fff;
 }
 
 /* animasi dimatikan: judul diam, tanpa nempel */
