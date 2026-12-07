@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { NameCursor } from "./Icons.jsx";
 import { useIntroDone } from "./Motion.jsx";
 
+// Urutan menu sesuai permintaan; tujuan link tetap ke section yang sama
 const links = [
   { id: "home", label: "Home" },
-  { id: "work", label: "Karya" },
-  { id: "about", label: "Tentang" },
+  { id: "about", label: "About Me" },
+  { id: "work", label: "Portofolio" },
   { id: "contact", label: "Kontak" },
 ];
 
@@ -39,7 +39,8 @@ function useActiveSection(ids) {
   return active;
 }
 
-const ids = links.map((l) => l.id);
+// urutan section di halaman (dipakai buat nentuin menu aktif)
+const ids = ["home", "work", "about", "contact"];
 
 export default function Navbar() {
   const active = useActiveSection(ids);
@@ -60,11 +61,9 @@ export default function Navbar() {
             className={`nav-link ${active === link.id ? "is-active" : ""}`}
             aria-current={active === link.id ? "true" : undefined}
           >
-            {/* Kapsul navy yang geser mulus ke menu aktif, bawa kursor "Alya" */}
+            {/* Kapsul navy yang geser mulus ke menu aktif */}
             {active === link.id && (
-              <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }}>
-                <NameCursor label="Alya" color="var(--accent)" className="nav-cursor" />
-              </motion.span>
+              <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
             )}
             <span className="nav-label">{link.label}</span>
           </a>

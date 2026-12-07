@@ -141,7 +141,6 @@ export default function Hero() {
                 <figure className="polaroid">
                   <img src={profile.photo} alt={`Foto ${profile.name}`} />
                   <figcaption>
-                    <span>alya.jpg</span>
                     <span>{profile.city}</span>
                   </figcaption>
                 </figure>

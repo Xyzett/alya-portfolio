@@ -20,9 +20,6 @@ export default function About() {
   return (
     <section className="section container about" id="about">
       <div className="about-text">
-        <Reveal as="p" className="eyebrow">
-          // tentang
-        </Reveal>
         <SplitText text="Dari tabel database sampai tombol yang diklik." />
         <Reveal as="p" delay={150}>
           Aku suka bagian di balik layar: ngerancang database, bikin logika di backend, lalu nyambungin semuanya ke

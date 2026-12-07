@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { certificates, gallery, projects } from "../data.js";
 import { Icon, NameCursor } from "./Icons.jsx";
 import Reveal, { useReveal } from "./Reveal.jsx";
-import { SplitText, Tilt } from "./Motion.jsx";
+import { Tilt } from "./Motion.jsx";
+import PortfolioScene from "./PortfolioScene.jsx";
 
 let topZ = 10; // foto yang terakhir digeser selalu di paling atas
 
@@ -70,7 +71,7 @@ function ProjectCard({ project, delay }) {
       className="project-card"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.05 }}
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.25 } }}
       transition={{ duration: 0.7, delay: delay / 1000, ease: [0.2, 0.7, 0.2, 1] }}
     >
@@ -117,58 +118,59 @@ export default function Work() {
   const [galleryRef, galleryShown] = useReveal(0.25);
 
   return (
-    <section className="section container" id="work">
-      <div className="gallery" ref={galleryRef}>
-        {gallery.map((item, i) => (
-          <GalleryItem key={i} item={item} index={i} shown={galleryShown} />
-        ))}
-        <NameCursor label="geser fotonya" className="gallery-cursor" />
-      </div>
+    <section className="work" id="work">
+      {/* tulisan PORTOFOLIO 3D, di-scroll masuk ke hurufnya */}
+      <PortfolioScene count={projects.length} />
 
-      <Reveal className="section-head">
-        <div>
-          <p className="eyebrow">// project</p>
-          <SplitText text="Karya" />
-        </div>
-        <div className="tabs" role="tablist">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.id}
-              className={`tab ${tab === t.id ? "is-active" : ""}`}
-              onClick={() => setTab(t.id)}
-            >
-              {/* kapsul navy yang geser ke tab aktif */}
-              {tab === t.id && (
-                <motion.span layoutId="tab-pill" className="tab-pill" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
-              )}
-              <span className="tab-label">{t.label}</span>
-            </button>
-          ))}
-        </div>
-      </Reveal>
-
-      {tab === "certs" ? (
-        <div className="cert-grid">
-          {certificates.map((c, i) => (
-            <Reveal key={c.title} className="cert-card" delay={i * 100}>
-              <span className="eyebrow">{c.kind}</span>
-              <strong>{c.title}</strong>
-              <span className="muted">{c.from}</span>
-            </Reveal>
-          ))}
-        </div>
-      ) : (
-        <motion.div layout className="project-grid">
-          <AnimatePresence mode="popLayout">
-            {visible.map((p, i) => (
-              <ProjectCard key={p.title} project={p} delay={(i % 2) * 120} />
+      <div className="section container work-body">
+        <Reveal className="section-head work-head">
+          <div className="tabs" role="tablist">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === t.id}
+                className={`tab ${tab === t.id ? "is-active" : ""}`}
+                onClick={() => setTab(t.id)}
+              >
+                {/* kapsul navy yang geser ke tab aktif */}
+                {tab === t.id && (
+                  <motion.span layoutId="tab-pill" className="tab-pill" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
+                )}
+                <span className="tab-label">{t.label}</span>
+              </button>
             ))}
-          </AnimatePresence>
-        </motion.div>
-      )}
+          </div>
+        </Reveal>
+
+        {tab === "certs" ? (
+          <div className="cert-grid">
+            {certificates.map((c, i) => (
+              <Reveal key={c.title} className="cert-card" delay={i * 100}>
+                <span className="eyebrow">{c.kind}</span>
+                <strong>{c.title}</strong>
+                <span className="muted">{c.from}</span>
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <motion.div layout className="project-grid">
+            <AnimatePresence mode="popLayout">
+              {visible.map((p, i) => (
+                <ProjectCard key={p.title} project={p} delay={(i % 2) * 120} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
+
+        <div className="gallery work-gallery" ref={galleryRef}>
+          {gallery.map((item, i) => (
+            <GalleryItem key={i} item={item} index={i} shown={galleryShown} />
+          ))}
+          <NameCursor label="geser fotonya" className="gallery-cursor" />
+        </div>
+      </div>
     </section>
   );
 }

@@ -354,7 +354,7 @@ a {
 
 .polaroid figcaption {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   padding: 9px 3px 11px;
   font-family: var(--font-mono);
@@ -1706,4 +1706,98 @@ main {
     translate: none !important;
     scale: none !important;
   }
+}
+
+/* ============ Portofolio: tulisan 3D, di-scroll masuk ke huruf O ============ */
+.pf-scene {
+  position: relative;
+  height: 230vh; /* panjang scroll buat efek masuk ke huruf */
+}
+
+.pf-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  perspective: 900px;
+}
+
+.pf-word {
+  position: relative; /* patokan offset huruf */
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(56px, min(15vw, 30vh), 260px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  white-space: nowrap;
+  will-change: transform;
+  /* efek 3D: tumpukan bayangan jadi "badan" huruf yang tebal */
+  text-shadow: 1px 1px 0 #24386f, 2px 2px 0 #24386f, 3px 3px 0 #2a4280, 4px 4px 0 #2a4280, 5px 5px 0 #2f4b8f,
+    6px 6px 0 #2f4b8f, 7px 7px 0 #34529a, 8px 8px 0 #34529a;
+}
+
+.pf-word > span {
+  position: relative;
+  display: inline-block;
+}
+
+/* penanda garis dasar huruf (buat ngitung tengah lubang O) */
+.pf-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.pf-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pf-hint span {
+  display: inline-block;
+  margin-left: 6px;
+  animation: cue-bounce 1.6s ease-in-out infinite;
+}
+
+/* animasi dimatikan: tulisannya diam, section nggak perlu panjang */
+.pf-scene.is-static {
+  height: auto;
+}
+
+.pf-scene.is-static .pf-sticky {
+  position: static;
+  height: auto;
+  padding: 100px 0 40px;
+}
+
+/* kartu project naik nutupin akhir scene, jadi nggak ada jeda kosong setelah tulisannya hilang */
+.work-body {
+  position: relative;
+  z-index: 1;
+  margin-top: -78vh;
+  padding-top: 0;
+}
+
+.pf-scene.is-static + .work-body {
+  margin-top: 0;
+}
+
+.work-head {
+  justify-content: center;
+}
+
+.work-gallery {
+  margin-top: 72px;
+  margin-bottom: 0;
 }
