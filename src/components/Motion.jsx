@@ -4,24 +4,51 @@ import { animate, motion, useInView, useMotionValue, useSpring } from "framer-mo
 
 const ease = [0.2, 0.7, 0.2, 1];
 
-// Berapa detik tirai pembuka tampil sebelum naik. Hero & navbar mulai muncul setelah ini.
-export const INTRO_HOLD = 3.1;
-
-// Apakah intro (tirai pembuka) sedang/akan main. Diset di main.jsx sebelum render.
+// Apakah intro (tirai pembuka) sedang/akan main. Kelas "intro" dipasang di main.jsx sebelum render.
 export const introPlaying = () =>
   typeof document !== "undefined" && document.documentElement.classList.contains("intro");
 
+// Sinyal "intro selesai": hero & navbar baru muncul setelah ini (selesai normal atau di-skip).
+const introListeners = new Set();
+export function finishIntro() {
+  if (!introPlaying()) return;
+  document.documentElement.classList.remove("intro");
+  introListeners.forEach((fn) => fn());
+  // Efek scroll di hero (useScroll) nyimpen hitungan basi selama intro: paksa hitung ulang,
+  // kalau nggak, hero kebaca "udah lewat" dan judul + foto nggak muncul sampai di-scroll.
+  requestAnimationFrame(() => {
+    window.dispatchEvent(new Event("resize"));
+    window.dispatchEvent(new Event("scroll"));
+  });
+}
+
+export function useIntroDone() {
+  const [done, setDone] = useState(() => !introPlaying());
+  useEffect(() => {
+    if (done) return;
+    const fn = () => setDone(true);
+    introListeners.add(fn);
+    if (!introPlaying()) setDone(true);
+    return () => introListeners.delete(fn);
+  }, [done]);
+  return done;
+}
+
 /* Judul yang muncul kata per kata dari bawah (seperti keluar dari balik garis) */
-export function SplitText({ as = "h2", text, className = "", delay = 0, amount = 0.5 }) {
+// play: kalau diisi true/false, muncul saat play jadi true (dipakai hero yang nunggu intro).
+export function SplitText({ as = "h2", text, className = "", delay = 0, amount = 0.5, play }) {
   const Tag = motion[as];
   const words = text.split(" ");
+  const trigger =
+    play === undefined
+      ? { whileInView: "show", viewport: { once: true, amount } }
+      : { animate: play ? "show" : "hidden" };
   return (
     <Tag
       className={className}
       aria-label={text}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount }}
+      {...trigger}
       transition={{ staggerChildren: 0.06, delayChildren: delay }}
     >
       {words.map((word, i) => (

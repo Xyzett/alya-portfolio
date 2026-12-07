@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { profile, socials } from "../data.js";
 import { Icon, NameCursor } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
-import { INTRO_HOLD, Magnetic, SplitText, Tilt, introPlaying } from "./Motion.jsx";
+import { Magnetic, SplitText, Tilt, useIntroDone } from "./Motion.jsx";
 
 function trackCVDownload() {
   window.gtag?.("event", "download_cv", {
@@ -84,7 +84,7 @@ export default function Hero() {
     mx.set(0);
     my.set(0);
   };
-  const intro = introPlaying(); // kalau tirai pembuka main, judul nunggu tirainya naik
+  const ready = useIntroDone(); // kalau intro main, judul nunggu intronya selesai (atau di-skip)
 
   return (
     <section className="hero" id="home" ref={sceneRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
@@ -94,8 +94,8 @@ export default function Hero() {
             as="h1"
             className="hero-title"
             text="Aku bangun web dari database sampai tampilannya."
-            delay={intro ? INTRO_HOLD + 0.2 : 0.15}
-            amount={0.1}
+            delay={0.1}
+            play={ready}
           />
           <Reveal as="p" className="hero-meta" delay={150}>
             {profile.name} · {profile.role} · {profile.city}

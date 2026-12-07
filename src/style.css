@@ -1307,161 +1307,222 @@ a {
   align-self: flex-start;
 }
 
-/* Tirai pembuka */
+/* Tirai pembuka: latar putih + dot grid, laptop navy di tengah */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 1000;
   overflow: hidden;
-  background: var(--navy);
-  color: var(--white);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(20, 35, 75, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 }
 
-.intro-grid {
+.intro-deco {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-}
-
-.intro-glow {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: min(720px, 120vw);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: radial-gradient(circle, rgba(63, 98, 190, 0.45), transparent 62%);
   pointer-events: none;
 }
 
-.intro-token {
+.intro-snippet {
   position: absolute;
   font-family: var(--font-mono);
-  font-size: clamp(11px, 1.1vw, 14px);
-  color: rgba(201, 211, 234, 0.22);
+  font-size: clamp(11px, 1vw, 14px);
+  color: #a9b2c4;
+  opacity: 0.55;
   white-space: nowrap;
 }
 
-@media (max-width: 700px) {
-  .intro-token.is-wide {
-    display: none;
-  }
+.intro-snippet.left {
+  left: 4%;
 }
 
-.intro-center {
+.intro-snippet.right {
+  right: 4%;
+}
+
+.intro-chip {
+  position: absolute;
+}
+
+.intro-chip-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #8a93a6;
+  opacity: 0.6;
+}
+
+.intro-chip-inner img {
+  opacity: 0.75;
+}
+
+/* desktop: chip di kiri/kanan tengah, jauh dari laptop */
+.chip-1 { left: 9%; top: 40%; }
+.chip-2 { right: 9%; top: 36%; }
+.chip-3 { left: 12%; top: 60%; }
+.chip-4 { right: 12%; top: 62%; }
+
+.intro-stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 2.6vh, 24px);
+  gap: clamp(20px, 4vh, 36px);
   padding: 0 20px;
   text-align: center;
 }
 
 .intro-laptop {
-  position: relative;
-  width: min(360px, 72vw, 44vh * 1.565);
+  --lw: min(260px, 62vw, 34vh * 1.56);
+  width: var(--lw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* engsel: tutup laptop berputar dari sisi bawahnya */
+.lap-hinge {
+  width: 100%;
+  perspective: 700px;
+}
+
+.lap-lid {
+  width: 100%;
+  aspect-ratio: 16 / 10.4;
+  padding: calc(var(--lw) * 0.035);
+  background: var(--navy);
+  border-radius: calc(var(--lw) * 0.045) calc(var(--lw) * 0.045) 3px 3px;
+  transform-origin: 50% 100%;
+  box-shadow: 0 18px 40px rgba(20, 35, 75, 0.18);
+}
+
+.lap-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lap-screen-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--lw) * 0.02);
+  color: var(--white);
+}
+
+.lap-screen-text strong {
+  font-family: var(--font-head);
+  font-size: calc(var(--lw) * 0.085);
+  line-height: 1.1;
+}
+
+.lap-screen-text span {
+  font-family: var(--font-mono);
+  font-size: calc(var(--lw) * 0.043);
   color: #c9d3ea;
 }
 
-.intro-laptop svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.lap-base {
+  width: 118%;
+  height: calc(var(--lw) * 0.05);
+  background: linear-gradient(#e3e7f0, #c3cad8);
+  border-radius: 2px 2px calc(var(--lw) * 0.04) calc(var(--lw) * 0.04);
+  box-shadow: 0 10px 18px rgba(20, 35, 75, 0.15);
+  position: relative;
 }
 
-.intro-screen {
-  fill: #0b1533;
+/* bayangan ikut membesar pas zoom dan bikin layar kusam: matikan */
+.intro.is-zooming .lap-lid,
+.intro.is-zooming .lap-base {
+  box-shadow: none;
 }
 
-/* area layar laptop (sama dengan rect layar di SVG) */
-.intro-code {
+/* cekungan buat buka laptop */
+.lap-base::before {
+  content: "";
   position: absolute;
-  left: 17%;
-  top: 14%;
-  right: 17%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45em;
-  font-family: var(--font-mono);
-  font-size: min(13px, 2.6vw, 1.6vh);
-  text-align: left;
-  color: #7ee2a8;
-  white-space: nowrap;
+  left: 50%;
+  top: 0;
+  width: 16%;
+  height: 40%;
+  translate: -50% 0;
+  border-radius: 0 0 6px 6px;
+  background: #b3bbcc;
 }
 
-.intro-code .cmd {
-  color: #ffffff;
-}
-
-.intro-welcome {
+.intro-welcome h2 {
   margin: 0;
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: clamp(26px, min(5.4vw, 8vh), 64px);
+  font-size: clamp(24px, min(4.6vw, 7vh), 54px);
   letter-spacing: 0.02em;
   line-height: 1.1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 0.3em;
+  color: var(--navy);
 }
 
-.intro-word {
-  white-space: nowrap;
-}
-
-.intro-role {
-  margin: 0;
+.intro-welcome p {
+  margin: 10px 0 0;
   font-family: var(--font-mono);
   font-size: clamp(12px, 1.2vw, 15px);
-  color: #c9d3ea;
+  color: var(--muted);
 }
 
-.intro-role span {
+.intro-welcome p span {
   color: var(--accent);
   margin: 0 6px;
 }
 
-.intro-loader {
+.intro-skip {
   position: absolute;
+  bottom: 18px;
   left: 50%;
-  bottom: clamp(24px, 7vh, 64px);
-  width: min(420px, 80vw);
   translate: -50% 0;
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: #9fb3e0;
+  font-size: 11px;
+  color: #a9b2c4;
+  white-space: nowrap;
 }
 
-.intro-loader-text {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
+/* HP: kiri-kanan sempit, jadi pemanis pindah ke area atas & bawah */
+@media (max-width: 700px) {
+  .intro-snippet {
+    font-size: 11px;
+  }
+  .chip-1 { left: 4%; top: 22%; }
+  .chip-2 { right: 4%; top: 10%; }
+  .chip-3 { left: 4%; top: 88%; }
+  .chip-4 { right: 4%; top: 76%; }
 }
 
-.intro-loader-track {
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.intro-loader-fill {
-  height: 100%;
-  background: var(--accent);
-  transform-origin: left;
-}
-
-/* selama tirai main, animasi muncul di hero ditunda sampai tirainya naik */
+/* selama intro main, isi hero ditahan dulu; muncul begitu intro selesai / di-skip */
 html.intro .hero .reveal {
-  transition-delay: calc(var(--delay, 0ms) + var(--intro-delay, 1.3s));
+  opacity: 0;
+  translate: 0 28px;
+}
+
+/* label "hai, aku Alya" nunggu fotonya muncul dulu */
+.hero-cursor {
+  transition: opacity 0.4s ease 0.6s;
+}
+
+html.intro .hero-cursor {
+  opacity: 0;
 }
 
 /* Kursor pengikut (cuma di perangkat ber-mouse) */

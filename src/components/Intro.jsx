@@ -1,166 +1,189 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, animate, motion } from "framer-motion";
-import { INTRO_HOLD, introPlaying } from "./Motion.jsx";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { finishIntro, introPlaying } from "./Motion.jsx";
 
-const welcome = "WELCOME TO MY PORTFOLIO";
 const ease = [0.2, 0.7, 0.2, 1];
+const zoomEase = [0.7, 0, 0.3, 1];
+const devicon = (name) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
 
-// Potongan kode yang melayang pelan di background.
-// left = jarak dari kiri, right = jarak dari kanan (biar nggak kepotong tepi layar).
-// wide: cuma tampil di layar lebar, di HP bakal nabrak laptop.
-const tokens = [
-  { text: "php artisan serve", left: 6, y: 12, d: 0 },
-  { text: "</>", right: 16, y: 9, d: 0.4 },
-  { text: "SELECT * FROM projects;", right: 8, y: 80, d: 0.2, wide: true },
-  { text: "{ }", left: 12, y: 72, d: 0.6 },
-  { text: "useState()", right: 6, y: 34, d: 0.3, wide: true },
-  { text: "git push origin main", left: 4, y: 42, d: 0.5, wide: true },
-  { text: "npm install", left: 30, y: 88, d: 0.1 },
-  { text: "Route::get()", left: 40, y: 6, d: 0.7 },
-  { text: "<div>", right: 6, y: 60, d: 0.2 },
-  { text: "200 OK", left: 20, y: 25, d: 0.8 },
+// Jadwal (detik). Total maksimal 2 detik.
+const T = {
+  lidOpen: 0.15, // laptop tertutup sebentar, lalu tutupnya kebuka (0.4 detik)
+  screenOn: 0.45, // layar nyala
+  welcome: 0.5, // tulisan besar di bawah laptop
+  zoom: 1.1, // layar nge-zoom jadi hero (0.45 detik)
+  heroIn: 1.3, // hero mulai muncul di balik layar yang lagi nge-zoom
+  end: 1.5, // lapisan intro mulai hilang (fade 0.25 detik) -> selesai ±1.75 detik
+};
+
+// Pemanis di pinggir: samar, abu-abu muda. side = kiri/kanan, y = posisi atas (%)
+const snippets = [
+  { text: 'console.log("Hello, World!")', side: "left", y: 10 },
+  { text: 'print("Hello, Alya")', side: "right", y: 22 },
+  { text: 'echo "Hello World";', side: "left", y: 76 },
+  { text: "<h1>Hello, I'm Alya</h1>", side: "right", y: 88 },
+];
+const chips = [
+  { label: "Laravel", icon: devicon("laravel"), cls: "chip-1" },
+  { label: "React", icon: devicon("react"), cls: "chip-2" },
+  { label: "MySQL", icon: devicon("mysql"), cls: "chip-3" },
+  { label: "Figma", icon: devicon("figma"), cls: "chip-4" },
 ];
 
-// Baris yang "diketik" di layar laptop: [teks, waktu mulai]
-const lines = [
-  { text: "$ npm run dev", at: 0.75, cls: "cmd" },
-  { text: "✓ database connected", at: 1.2 },
-  { text: "✓ backend ready", at: 1.5 },
-  { text: "✓ frontend ready", at: 1.8 },
-];
-
-function Laptop() {
-  const draw = (delay) => ({
-    initial: { pathLength: 0, opacity: 0 },
-    animate: { pathLength: 1, opacity: 1 },
-    transition: { pathLength: { duration: 0.9, delay, ease: "easeInOut" }, opacity: { duration: 0.1, delay } },
-  });
-  return (
-    <div className="intro-laptop">
-      <svg viewBox="0 0 360 230" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <motion.rect x="40" y="10" width="280" height="186" rx="12" {...draw(0.05)} />
-        <motion.rect
-          x="52"
-          y="22"
-          width="256"
-          height="162"
-          rx="4"
-          stroke="none"
-          className="intro-screen"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.55 }}
-        />
-        <motion.path d="M8 200 H352 L338 218 Q335 222 328 222 H32 Q25 222 22 218 Z" {...draw(0.3)} />
-        <motion.path d="M150 200 Q154 207 164 207 H196 Q206 207 210 200" {...draw(0.45)} />
-      </svg>
-      <div className="intro-code">
-        {lines.map((l) => (
-          <motion.div
-            key={l.text}
-            className={l.cls}
-            initial={{ clipPath: "inset(0 100% 0 0)" }}
-            animate={{ clipPath: "inset(0 0% 0 0)" }}
-            transition={{ duration: 0.35, delay: l.at, ease: "linear" }}
-          >
-            {l.text}
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// Tirai pembuka: sekali per kunjungan (sessionStorage). Laptop digambar, layarnya ngetik,
-// muncul WELCOME TO MY PORTFOLIO + loading 0-100%, lalu tirainya naik.
+// Tirai pembuka: laptop tertutup -> kebuka -> layar nyala -> WELCOME -> layar nge-zoom jadi hero.
+// Sekali per kunjungan (sessionStorage). Klik / Esc / Enter / spasi = skip.
 export default function Intro() {
   const [show, setShow] = useState(introPlaying);
-  const [pct, setPct] = useState(0);
+  const [zoom, setZoom] = useState(null); // transform laptop saat nge-zoom
+  const laptopRef = useRef(null);
+  const screenRef = useRef(null);
+  const [fast, setFast] = useState(false); // true kalau di-skip: hilangnya lebih cepat
+
+  const skip = useCallback(() => {
+    setFast(true);
+    finishIntro();
+    setShow(false);
+  }, []);
 
   useEffect(() => {
     if (!show) return;
     sessionStorage.setItem("introSeen", "1");
-    const counter = animate(0, 100, { duration: INTRO_HOLD - 0.25, ease: "easeInOut", onUpdate: (v) => setPct(Math.round(v)) });
-    const t = setTimeout(() => setShow(false), INTRO_HOLD * 1000);
-    return () => {
-      counter.stop();
-      clearTimeout(t);
+
+    // Hitung zoom: titik tengah layar laptop pindah ke tengah viewport,
+    // lalu diperbesar sampai layarnya nutupin seluruh viewport.
+    const startZoom = () => {
+      const lap = laptopRef.current?.getBoundingClientRect();
+      const scr = screenRef.current?.getBoundingClientRect();
+      if (!lap || !scr) return;
+      const cx = scr.left + scr.width / 2;
+      const cy = scr.top + scr.height / 2;
+      const scale = Math.max(innerWidth / scr.width, innerHeight / scr.height) * 1.15;
+      setZoom({
+        originX: `${cx - lap.left}px`,
+        originY: `${cy - lap.top}px`,
+        x: innerWidth / 2 - cx,
+        y: innerHeight / 2 - cy,
+        scale,
+      });
     };
-  }, [show]);
+
+    const timers = [
+      setTimeout(startZoom, T.zoom * 1000),
+      setTimeout(finishIntro, T.heroIn * 1000),
+      setTimeout(() => setShow(false), T.end * 1000),
+    ];
+    const onKey = (e) => {
+      if (["Escape", "Enter", " "].includes(e.key)) skip();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [show, skip]);
+
+  const zooming = zoom !== null;
 
   return (
-    <AnimatePresence onExitComplete={() => document.documentElement.classList.remove("intro")}>
+    <AnimatePresence onExitComplete={finishIntro}>
       {show && (
         <motion.div
-          className="intro"
+          className={`intro${zooming ? " is-zooming" : ""}`}
           aria-hidden="true"
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+          onClick={skip}
+          exit={{ opacity: 0 }}
+          transition={{ duration: fast ? 0.2 : 0.25 }}
         >
-          <div className="intro-grid" />
-          <div className="intro-glow" />
-
-          {tokens.map((tk, i) => (
-            <span
-              key={tk.text}
-              className={`intro-token${tk.wide ? " is-wide" : ""}`}
-              style={{ top: `${tk.y}%`, ...(tk.right != null ? { right: `${tk.right}%` } : { left: `${tk.left}%` }) }}
-            >
+          {/* pemanis pinggir, hilang duluan pas zoom */}
+          <motion.div className="intro-deco" animate={{ opacity: zooming ? 0 : 1 }} transition={{ duration: 0.25 }}>
+            {snippets.map((s, i) => (
               <motion.span
-                style={{ display: "inline-block" }}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: -14 }}
-                transition={{ opacity: { duration: 0.8, delay: tk.d }, y: { duration: 4 + (i % 3), delay: tk.d, ease: "easeOut" } }}
+                key={s.text}
+                className={`intro-snippet ${s.side}`}
+                style={{ top: `${s.y}%` }}
+                initial={{ opacity: 0, x: s.side === "left" ? -12 : 12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 + i * 0.08, ease }}
               >
-                {tk.text}
+                {s.text}
               </motion.span>
-            </span>
-          ))}
+            ))}
+            {chips.map((c, i) => (
+              <span key={c.label} className={`intro-chip ${c.cls}`}>
+                <motion.span
+                  className="intro-chip-inner"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: [0, -8, 0] }}
+                  transition={{
+                    opacity: { duration: 0.5, delay: 0.2 + i * 0.08 },
+                    y: { duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut" },
+                  }}
+                >
+                  <img src={c.icon} alt="" width="16" height="16" />
+                  {c.label}
+                </motion.span>
+              </span>
+            ))}
+          </motion.div>
 
-          <div className="intro-center">
-            <Laptop />
-
-            <h2 className="intro-welcome" aria-label={welcome}>
-              {welcome.split(" ").map((word, wi, arr) => {
-                const start = arr.slice(0, wi).join(" ").length + (wi ? 1 : 0);
-                return (
-                  <span key={wi} className="intro-word">
-                    {word.split("").map((ch, ci) => (
-                      <span key={ci} className="word-mask">
-                        <motion.span
-                          className="word"
-                          initial={{ y: "110%" }}
-                          animate={{ y: "0%" }}
-                          transition={{ duration: 0.5, delay: 1.0 + (start + ci) * 0.03, ease }}
-                        >
-                          {ch}
-                        </motion.span>
-                      </span>
-                    ))}
-                  </span>
-                );
-              })}
-            </h2>
-
-            <motion.p
-              className="intro-role"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.9, ease }}
+          <div className="intro-stage">
+            <motion.div
+              ref={laptopRef}
+              className="intro-laptop"
+              style={zooming ? { originX: zoom.originX, originY: zoom.originY } : undefined}
+              animate={zooming ? { x: zoom.x, y: zoom.y, scale: zoom.scale } : { x: 0, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: zoomEase }}
             >
-              Alya Fauziah <span>·</span> Fullstack Developer
-            </motion.p>
+              <div className="lap-hinge">
+                <motion.div
+                  className="lap-lid"
+                  initial={{ rotateX: 86 }}
+                  animate={{ rotateX: 0 }}
+                  transition={{ duration: 0.4, delay: T.lidOpen, ease: [0.3, 0.6, 0.3, 1] }}
+                >
+                  <motion.div
+                    ref={screenRef}
+                    className="lap-screen"
+                    initial={{ backgroundColor: "#0b1226" }}
+                    animate={{ backgroundColor: zooming ? "#f7f8fb" : "#1f3570" }}
+                    transition={zooming ? { duration: 0.18 } : { duration: 0.3, delay: T.screenOn }}
+                  >
+                    <motion.div
+                      className="lap-screen-text"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={zooming ? { opacity: 0 } : { opacity: 1, y: 0 }}
+                      transition={zooming ? { duration: 0.15 } : { duration: 0.3, delay: T.screenOn + 0.05, ease }}
+                    >
+                      <strong>Alya Fauziah</strong>
+                      <span>Fullstack Developer</span>
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
+              </div>
+              <div className="lap-base" />
+            </motion.div>
+
+            <motion.div
+              className="intro-welcome"
+              initial={{ opacity: 0, y: 16 }}
+              animate={zooming ? { opacity: 0, y: 0 } : { opacity: 1, y: 0 }}
+              transition={zooming ? { duration: 0.15 } : { duration: 0.35, delay: T.welcome, ease }}
+            >
+              <h2>WELCOME TO MY PORTFOLIO</h2>
+              <p>
+                Alya Fauziah <span>·</span> Fullstack Developer
+              </p>
+            </motion.div>
           </div>
 
-          <div className="intro-loader">
-            <div className="intro-loader-text">
-              <span>loading portfolio</span>
-              <span>{pct}%</span>
-            </div>
-            <div className="intro-loader-track">
-              <div className="intro-loader-fill" style={{ transform: `scaleX(${pct / 100})` }} />
-            </div>
-          </div>
+          <motion.span
+            className="intro-skip"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: zooming ? 0 : 1 }}
+            transition={{ duration: 0.3, delay: zooming ? 0 : 0.4 }}
+          >
+            klik di mana aja buat skip
+          </motion.span>
         </motion.div>
       )}
     </AnimatePresence>

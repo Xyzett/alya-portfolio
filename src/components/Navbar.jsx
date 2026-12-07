@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { NameCursor } from "./Icons.jsx";
-import { INTRO_HOLD, introPlaying } from "./Motion.jsx";
+import { useIntroDone } from "./Motion.jsx";
 
 const links = [
   { id: "home", label: "Home" },
@@ -43,13 +43,14 @@ const ids = links.map((l) => l.id);
 
 export default function Navbar() {
   const active = useActiveSection(ids);
+  const ready = useIntroDone();
 
   return (
     <motion.header
       className="nav-wrap"
       initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, delay: introPlaying() ? INTRO_HOLD + 0.15 : 0.1, ease: [0.2, 0.7, 0.2, 1] }}
+      animate={ready ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
+      transition={{ duration: 0.7, delay: 0.1, ease: [0.2, 0.7, 0.2, 1] }}
     >
       <nav className="nav">
         {links.map((link) => (
