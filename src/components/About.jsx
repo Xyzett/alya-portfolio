@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { organizations, projects, stack } from "../data.js";
-import { Icon } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
 import { CountUp, SplitText, fadeUp } from "./Motion.jsx";
 
@@ -10,6 +9,12 @@ const stats = [
   { value: stack.reduce((n, g) => n + g.items.length, 0), label: "tools" },
   { value: organizations.length, label: "organisasi" },
 ];
+
+// kartu logo "loncat" masuk satu per satu
+const popIn = {
+  hidden: { opacity: 0, scale: 0.6, y: 16 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 320, damping: 20 } },
+};
 
 export default function About() {
   return (
@@ -45,32 +50,55 @@ export default function About() {
         </div>
       </div>
 
-      <Reveal className="stack-panel" delay={150}>
-        <div className="stack-head">
-          <span>Stack</span>
-          <span className="mono muted">yang aku pakai</span>
-        </div>
-        {/* tiap baris muncul gantian */}
+      {/* ID card holder: digantung tali, isinya kartu logo tiap tool */}
+      <Reveal className="holder-wrap" delay={150}>
+        <div className="holder-strap" aria-hidden="true" />
         <motion.div
-          initial="hidden"
-          whileInView="show"
+          className="stack-panel"
+          initial={{ rotate: -6 }}
+          whileInView={{ rotate: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ staggerChildren: 0.05, delayChildren: 0.3 }}
+          transition={{ type: "spring", stiffness: 60, damping: 6, delay: 0.3 }}
+          whileHover={{ rotate: 1.2 }}
         >
-          {stack.map((g) => (
-            <div key={g.group} className="stack-group">
-              <motion.div className="stack-group-title" variants={fadeUp}>
-                <Icon name="chevron" size={12} />
-                {g.group}
-              </motion.div>
-              {g.items.map((item) => (
-                <motion.div key={item} className="stack-item" variants={fadeUp} whileHover={{ x: 6 }}>
-                  <Icon name="square" size={13} />
-                  {item}
-                </motion.div>
-              ))}
-            </div>
-          ))}
+          <div className="holder-clip" aria-hidden="true" />
+          <div className="stack-head">
+            <span>Tech stack</span>
+            <span className="mono">yang aku pakai</span>
+          </div>
+          <motion.div
+            className="stack-body"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ staggerChildren: 0.06, delayChildren: 0.4 }}
+          >
+            {stack.map((g) => (
+              <div key={g.group} className="stack-group">
+                <motion.p className="stack-group-title" variants={fadeUp}>
+                  {g.group}
+                </motion.p>
+                <div className="logo-grid">
+                  {g.items.map((item) => (
+                    <motion.div
+                      key={item.name}
+                      className="logo-card"
+                      variants={popIn}
+                      whileHover={{ y: -6, rotate: -3 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                    >
+                      <span className="logo-imgs">
+                        {item.logos.map((src) => (
+                          <img key={src} src={src} alt="" width="32" height="32" loading="lazy" />
+                        ))}
+                      </span>
+                      <span className="logo-name">{item.name}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </motion.div>
         </motion.div>
       </Reveal>
     </section>

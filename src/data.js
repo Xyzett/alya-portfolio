@@ -100,10 +100,35 @@ export const gallery = [
 // Contoh isi: { kind: "Sertifikat", title: "Nama sertifikat", from: "Penyelenggara · 2025" }
 export const certificates = [];
 
+// Logo dari Devicon (CorelDRAW nggak ada di sana, jadi pakai Simple Icons)
+const devicon = (name) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
+
 export const stack = [
-  { group: "Backend", items: ["Laravel / PHP", "MySQL", "Python", "Docker"] },
-  { group: "Frontend", items: ["HTML & CSS", "JavaScript", "React"] },
-  { group: "Desain (sampingan)", items: ["Figma", "Canva", "CorelDRAW"] },
+  {
+    group: "Backend",
+    items: [
+      { name: "Laravel / PHP", logos: [devicon("laravel"), devicon("php")] },
+      { name: "MySQL", logos: [devicon("mysql")] },
+      { name: "Python", logos: [devicon("python")] },
+      { name: "Docker", logos: [devicon("docker")] },
+    ],
+  },
+  {
+    group: "Frontend",
+    items: [
+      { name: "HTML & CSS", logos: [devicon("html5"), devicon("css3")] },
+      { name: "JavaScript", logos: [devicon("javascript")] },
+      { name: "React", logos: [devicon("react")] },
+    ],
+  },
+  {
+    group: "Desain (sampingan)",
+    items: [
+      { name: "Figma", logos: [devicon("figma")] },
+      { name: "Canva", logos: [devicon("canva")] },
+      { name: "CorelDRAW", logos: ["https://cdn.simpleicons.org/coreldraw"] },
+    ],
+  },
 ];
 
 export const organizations = [

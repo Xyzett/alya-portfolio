@@ -1,7 +1,7 @@
 import { stack } from "../data.js";
 
 // Pita berjalan berisi semua tools. Isinya diulang 2x supaya loop-nya mulus.
-const items = stack.flatMap((g) => g.items);
+const items = stack.flatMap((g) => g.items.map((i) => i.name));
 
 function Row({ hidden }) {
   return (
