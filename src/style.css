@@ -1791,7 +1791,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(20, 35, 75, 0.18) 100%);
+  background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(20, 35, 75, 0.07) 100%);
 }
 
 .tt-rays,
@@ -1809,7 +1809,8 @@ main {
   height: 160vmax;
   margin: -80vmax 0 0 -80vmax;
   border-radius: 50%;
-  background: repeating-conic-gradient(rgba(20, 35, 75, 0.42) 0deg 0.35deg, transparent 0.35deg 4.6deg);
+  background: repeating-conic-gradient(rgba(20, 35, 75, 0.1) 0deg 0.6deg, transparent 0.6deg 12deg);
+  filter: blur(1px); /* ujung garis lembut, nggak kedip-kedip */
   -webkit-mask: radial-gradient(circle, transparent 6%, #000 22%, #000 46%, transparent 70%);
   mask: radial-gradient(circle, transparent 6%, #000 22%, #000 46%, transparent 70%);
 }
@@ -1819,14 +1820,13 @@ main {
   width: 44vmin;
   height: 58vmin;
   margin: -29vmin 0 0 -22vmin;
-  border: 3px solid var(--navy);
+  border: 2px solid rgba(20, 35, 75, 0.55);
   border-radius: 48% / 42%;
-  box-shadow: 0 0 0 1px rgba(47, 75, 143, 0.25), inset 0 0 24px rgba(47, 75, 143, 0.18);
+  box-shadow: inset 0 0 30px rgba(47, 75, 143, 0.1);
 }
 
 .tt-ring:nth-child(even) {
-  border-color: var(--navy-2);
-  border-width: 2px;
+  border-color: rgba(47, 75, 143, 0.45);
 }
 
 /* cahaya di ujung lorong */
@@ -1835,7 +1835,7 @@ main {
   height: 22vmin;
   margin: -11vmin 0 0 -11vmin;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 0, #fff 22%, rgba(47, 75, 143, 0.28) 48%, transparent 70%);
+  background: radial-gradient(circle, #fff 0, #fff 22%, rgba(47, 75, 143, 0.12) 48%, transparent 70%);
 }
 
 /* nama project yang lewat */
