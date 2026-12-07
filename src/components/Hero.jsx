@@ -41,7 +41,7 @@ function StackCard({ card, delay, reduceMotion, mouseX, mouseY, depth }) {
       <motion.div
         className="stack-card"
         style={{ rotate: card.rotate }}
-        animate={reduceMotion ? undefined : { y: [0, -card.float, 0] }}
+        animate={{ y: [0, -card.float, 0] }}
         transition={{ duration: card.dur, repeat: Infinity, ease: "easeInOut" }}
       >
         <img src={card.icon} alt="" width="20" height="20" />

@@ -12,8 +12,9 @@ import Chatbot from "./components/Chatbot.jsx";
 
 export default function App() {
   return (
-    // reducedMotion="user": kalau "kurangi animasi" aktif, framer-motion mematikan gerakan otomatis
-    <MotionConfig reducedMotion="user">
+    // Animasi framer-motion tetap jalan walau "kurangi animasi" aktif (setting ini sering mati
+    // tanpa sadar di Windows). Gerakan besar (parallax scroll, tirai, kursor) dimatikan per komponen.
+    <MotionConfig reducedMotion="never">
       <Intro />
       <CursorFollower />
       <div className="scroll-progress" aria-hidden="true" />

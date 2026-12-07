@@ -215,10 +215,9 @@ a {
   color: var(--white);
 }
 
-/* di bawah kapsul, nunjuk ke atas (kalau di atas, kepotong tepi layar) */
 .nav-cursor {
-  top: calc(100% - 6px);
-  left: 70%;
+  top: -22px;
+  left: 62%;
   animation: bob 2.4s ease-in-out infinite;
 }
 
@@ -1438,22 +1437,16 @@ main {
   }
 }
 
+/* "Kurangi animasi" aktif (mis. Animation effects Windows mati): animasi halus tetap jalan,
+   cuma gerakan geser/zoom besar yang dimatikan. */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
-    animation: none !important;
+    animation-duration: 60s;
   }
 
   .reveal,
   .gallery-item {
-    opacity: 1 !important;
     translate: none !important;
     scale: none !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }

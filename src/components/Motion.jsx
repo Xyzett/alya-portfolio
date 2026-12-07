@@ -1,6 +1,6 @@
 // Kumpulan komponen animasi yang dipakai di banyak section.
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useSpring } from "framer-motion";
 
 const ease = [0.2, 0.7, 0.2, 1];
 
@@ -102,18 +102,13 @@ export function Tilt({ children, className = "", max = 7 }) {
 export function CountUp({ to, duration = 1.4 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.8 });
-  const reduce = useReducedMotion();
   const [value, setValue] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
-    if (reduce) {
-      setValue(to);
-      return;
-    }
     const controls = animate(0, to, { duration, ease, onUpdate: (v) => setValue(Math.round(v)) });
     return () => controls.stop();
-  }, [inView, to, duration, reduce]);
+  }, [inView, to, duration]);
 
   return (
     <span ref={ref} aria-label={String(to)}>
