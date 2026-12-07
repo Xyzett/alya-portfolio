@@ -131,7 +131,57 @@ export const stack = [
   },
 ];
 
+// ===== About Me =====
+// logo: taruh file logonya di public/assets/logos/ dengan nama file persis seperti di bawah.
+// Selama file-nya belum ada, yang tampil inisial (misal "DO") di kotak navy.
+export const education = [
+  {
+    school: "Universitas Kebangsaan Republik Indonesia (UKRI)",
+    detail: "S1 Sistem Informasi",
+    period: "2023 – sekarang",
+    logo: "/assets/logos/ukri.png",
+    initials: "UKRI",
+  },
+];
+
+export const internships = [
+  {
+    company: "PT Pilar Timur Teknologi",
+    detail: "Digital Oasis",
+    period: "Sep – Nov 2026",
+    logo: "/assets/logos/digital-oasis.png",
+    initials: "DO",
+  },
+  {
+    company: "Prodi Sistem Informasi UKRI",
+    detail: "Universitas Kebangsaan Republik Indonesia",
+    period: "Sep – Des 2026",
+    logo: "/assets/logos/ukri.png",
+    initials: "SI",
+  },
+  {
+    company: "PT Cipta Esensi Merenah",
+    detail: "",
+    period: "Sep – Nov 2026",
+    logo: "/assets/logos/cipta-esensi-merenah.png",
+    initials: "CEM",
+  },
+];
+
+// role / period / logo boleh dikosongin
 export const organizations = [
-  "Himpunan Mahasiswa Sistem Informasi (HMSI) UKRI",
-  "Komdigi DPC PKS Solokanjeruk",
+  {
+    name: "Himpunan Mahasiswa Sistem Informasi (HMSI) UKRI",
+    role: "Kepala Bidang Teknologi & Digitalisasi",
+    period: "2025 – 2026",
+    logo: "/assets/logos/hmsi.png",
+    initials: "HMSI",
+  },
+  {
+    name: "Komdigi DPC PKS Solokanjeruk",
+    role: "",
+    period: "",
+    logo: "/assets/logos/komdigi-pks.png",
+    initials: "KD",
+  },
 ];

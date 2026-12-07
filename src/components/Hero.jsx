@@ -164,7 +164,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <motion.a href="#work" className="scroll-cue" style={s({ opacity: cueOpacity })}>
+      <motion.a href="#about" className="scroll-cue" style={s({ opacity: cueOpacity })}>
         <span>Scroll down</span>
         <Icon name="chevron" size={18} />
       </motion.a>

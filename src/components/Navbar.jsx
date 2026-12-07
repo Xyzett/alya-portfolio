@@ -25,7 +25,7 @@ function useActiveSection(ids) {
           else visible.delete(entry.target.id);
         });
         const first = ids.find((id) => visible.has(id));
-        if (first) setActive(first);
+        if (first) setActive(alias[first] ?? first);
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
@@ -40,7 +40,9 @@ function useActiveSection(ids) {
 }
 
 // urutan section di halaman (dipakai buat nentuin menu aktif)
-const ids = ["home", "work", "about", "contact"];
+const ids = ["home", "about", "stack", "work", "contact"];
+// Tech stack nggak punya menu sendiri: dia pembuka Portofolio
+const alias = { stack: "work" };
 
 export default function Navbar() {
   const active = useActiveSection(ids);
