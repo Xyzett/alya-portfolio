@@ -1,74 +1,31 @@
-const devicon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
-const deviconLatest = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}`;
+// Semua isi web ada di sini. Mau nambah project / foto / sertifikat,
+// cukup tambah item di array yang sesuai, tampilannya ikut otomatis.
 
-export const typingTexts = [
-  "Information Systems Student",
-  "Frontend Developer",
-  "UI/UX Designer",
-];
-
-export const socials = [
-  { icon: "bx bxl-github", url: "https://github.com/Xyzett" },
-  { icon: "bx bxl-linkedin-square", url: "https://www.linkedin.com/in/alya-fauziah-1a79b834a" },
-  { icon: "bx bxl-instagram", url: "https://www.instagram.com/alyafz_" },
-];
-
-export const aboutCards = [
-  {
-    icon: "school",
-    title: "Education",
-    text: "Information Systems Student at Universitas Kebangsaan Republik Indonesia",
-  },
-  {
-    icon: "code",
-    title: "Frontend Dev",
-    text: "Building modern websites using HTML, CSS, JavaScript, and React.",
-  },
-  {
-    icon: "palette",
-    title: "UI/UX Design",
-    text: "Creating aesthetic, responsive, and user friendly interfaces.",
-  },
-];
-
-export const devSkills = [
-  { name: "Laravel", icon: devicon("laravel/laravel-original.svg") },
-  { name: "MySQL", icon: deviconLatest("mysql/mysql-original.svg") },
-  { name: "HTML5", icon: devicon("html5/html5-original.svg") },
-  { name: "CSS3", icon: devicon("css3/css3-original.svg") },
-  { name: "JavaScript", icon: devicon("javascript/javascript-original.svg") },
-  { name: "React", icon: devicon("react/react-original.svg") },
-  { name: "Python", icon: devicon("python/python-original.svg") },
-  { name: "Docker", icon: deviconLatest("docker/docker-original.svg") },
-];
-
-export const designSkills = [
-  { name: "Figma", icon: devicon("figma/figma-original.svg") },
-  { name: "Canva", icon: "/assets/canva.png", size: 70 },
-  { name: "CorelDRAW", icon: "https://cdn.simpleicons.org/coreldraw/27A100", size: 70 },
-];
-
-// Ikon teknologi yang dipakai di kartu project
-const tech = {
-  laravel: { name: "Laravel", icon: devicon("laravel/laravel-original.svg") },
-  mysql: { name: "MySQL", icon: deviconLatest("mysql/mysql-original.svg") },
-  html: { name: "HTML", icon: devicon("html5/html5-original.svg") },
-  css: { name: "CSS", icon: devicon("css3/css3-original.svg") },
-  js: { name: "JavaScript", icon: devicon("javascript/javascript-original.svg") },
-  php: { name: "PHP", icon: devicon("php/php-original.svg") },
-  figma: { name: "Figma", icon: devicon("figma/figma-original.svg") },
-  wordpress: { name: "WordPress", icon: devicon("wordpress/wordpress-plain.svg") },
-  docker: { name: "Docker", icon: deviconLatest("docker/docker-original.svg") },
+export const profile = {
+  name: "Alya Fauziah",
+  role: "Fullstack Developer",
+  city: "Bandung",
+  photo: "/assets/profile.jpg",
+  cv: "/assets/CV_AlyaFauziah.pdf",
+  email: "alyaafauziahhhh@gmail.com",
 };
 
+export const socials = [
+  { label: "GitHub", icon: "github", url: "https://github.com/Xyzett" },
+  { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/alya-fauziah-1a79b834a" },
+  { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/alyafz_" },
+];
+
+// type: "fullstack" atau "uiux" (dipakai untuk tab filter)
 export const projects = [
   {
     title: "Smart Attendance ORMAWA",
+    type: "fullstack",
+    role: "Fullstack developer",
     image: "/assets/presensi-ormawa.png",
-    alt: "Smart Attendance ORMAWA UKRI",
+    tags: ["Laravel", "MySQL", "PHP", "JavaScript"],
     description:
-      "Campus Activity Presence System. Pengembangan website smart attendance untuk manajemen presensi kegiatan ORMAWA UKRI.",
-    tech: [tech.laravel, tech.mysql, tech.html, tech.css, tech.js, tech.php],
+      "Website smart attendance untuk manajemen presensi kegiatan ORMAWA UKRI, dari rancangan Figma sampai sistemnya jalan.",
     links: [
       { label: "GitHub", url: "https://github.com/Xyzett/Presensi-Ormawa" },
       {
@@ -78,26 +35,13 @@ export const projects = [
     ],
   },
   {
-    title: "Website HMSI UKRI",
-    image: "/assets/hmsi-ukri.png",
-    alt: "Web HMSI UKRI",
-    description:
-      "Perancangan UI/UX dan implementasi website Himpunan Mahasiswa Sistem Informasi UKRI menggunakan CMS WordPress.",
-    tech: [tech.figma, tech.wordpress, { name: "UI/UX Design" }],
-    links: [
-      {
-        label: "Figma",
-        url: "https://www.figma.com/design/CTHQkNFu7TPeRVmxKE9G15/HMSI?node-id=0-1&t=mwyJ5U5T42U9VCLi-1",
-      },
-    ],
-  },
-  {
     title: "SI Koran Mandala",
+    type: "fullstack",
+    role: "Fullstack developer",
     image: "/assets/korman.png",
-    alt: "SI Koran Mandala",
+    tags: ["PHP", "MySQL", "Docker", "Figma"],
     description:
-      "Desain (UI/UX) sekaligus pengembangan website untuk Sistem Informasi portal berita Koran Mandala.",
-    tech: [tech.php, tech.mysql, tech.figma, tech.html, tech.css, tech.docker],
+      "Sistem informasi portal berita Koran Mandala. Aku pegang desain UI sekaligus pengembangan web-nya.",
     links: [
       { label: "GitHub", url: "https://github.com/Xyzett/korman" },
       {
@@ -107,12 +51,28 @@ export const projects = [
     ],
   },
   {
-    title: "Ayo Bantu App Redesign",
-    image: "/assets/ayo-bantu.png",
-    alt: "Redesain Aplikasi Ayo Bantu",
+    title: "Website HMSI UKRI",
+    type: "uiux",
+    role: "UI/UX + WordPress",
+    image: "/assets/hmsi-ukri.png",
+    tags: ["Figma", "WordPress"],
     description:
-      'Proyek redesign UI/UX untuk aplikasi "Ayo Bantu" guna meningkatkan estetika visual dan pengalaman pengguna.',
-    tech: [tech.figma, { name: "UX Research" }, { name: "Prototyping" }],
+      "Perancangan UI/UX dan implementasi website Himpunan Mahasiswa Sistem Informasi UKRI menggunakan WordPress.",
+    links: [
+      {
+        label: "Figma",
+        url: "https://www.figma.com/design/CTHQkNFu7TPeRVmxKE9G15/HMSI?node-id=0-1&t=mwyJ5U5T42U9VCLi-1",
+      },
+    ],
+  },
+  {
+    title: "Ayo Bantu Redesign",
+    type: "uiux",
+    role: "UI/UX designer",
+    image: "/assets/ayo-bantu.png",
+    tags: ["Figma", "UX Research", "Prototyping"],
+    description:
+      'Redesign UI/UX aplikasi "Ayo Bantu" supaya tampilannya lebih rapi dan lebih enak dipakai.',
     links: [
       {
         label: "Figma",
@@ -120,4 +80,33 @@ export const projects = [
       },
     ],
   },
+];
+
+// Galeri foto acak di bagian Karya.
+// x / y = posisi dalam persen, w = lebar (%), h = tinggi (px), rotate = kemiringan (derajat).
+// Item tanpa `src` tampil sebagai kotak kosong: ganti dengan foto kegiatanmu
+// (taruh fotonya di public/assets/gallery/ lalu isi src: "/assets/gallery/nama-foto.jpg").
+export const gallery = [
+  { src: "/assets/presensi-ormawa.png", alt: "Smart Attendance ORMAWA", x: 2, y: 16, w: 24, h: 190, rotate: -6 },
+  { label: "Foto kegiatan HMSI", x: 6, y: 58, w: 20, h: 170, rotate: 4 },
+  { label: "Foto lomba / pencapaian", x: 27, y: 2, w: 22, h: 230, rotate: 3 },
+  { src: "/assets/korman.png", alt: "SI Koran Mandala", x: 31, y: 56, w: 20, h: 160, rotate: -3 },
+  { label: "Foto presentasi / seminar", x: 52, y: 10, w: 20, h: 250, rotate: -4 },
+  { src: "/assets/hmsi-ukri.png", alt: "Website HMSI UKRI", x: 73, y: 0, w: 24, h: 180, rotate: 6 },
+  { label: "Foto bareng tim / organisasi", x: 70, y: 50, w: 26, h: 200, rotate: -5 },
+];
+
+// Kosongkan = tab "Sertifikat" otomatis disembunyikan.
+// Contoh isi: { kind: "Sertifikat", title: "Nama sertifikat", from: "Penyelenggara · 2025" }
+export const certificates = [];
+
+export const stack = [
+  { group: "Backend", items: ["Laravel / PHP", "MySQL", "Python", "Docker"] },
+  { group: "Frontend", items: ["HTML & CSS", "JavaScript", "React"] },
+  { group: "Desain (sampingan)", items: ["Figma", "Canva", "CorelDRAW"] },
+];
+
+export const organizations = [
+  "Himpunan Mahasiswa Sistem Informasi (HMSI) UKRI",
+  "Komdigi DPC PKS Solokanjeruk",
 ];

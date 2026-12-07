@@ -1,8 +1,8 @@
 export default function Footer() {
   return (
-    <footer>
-      <h2>Portofolio.</h2>
-      <p>© 2026 Alya Fauziah. All Rights Reserved.</p>
+    <footer className="footer container">
+      <span>© 2026 Alya Fauziah</span>
+      <span className="mono">dibangun pakai React · didesain sendiri di Figma</span>
     </footer>
   );
 }

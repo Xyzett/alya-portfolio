@@ -22,7 +22,7 @@ Kamu adalah AI Assistant milik Alya Fauziah.
 Jawab pertanyaan pengunjung tentang Alya berdasarkan informasi berikut.
 
 Profil:
-Alya adalah mahasiswa Sistem Informasi Universitas Kebangsaan Indonesia (UKRI) yang fokus pada Frontend Development dan UI/UX Design.
+Alya adalah mahasiswa Sistem Informasi Universitas Kebangsaan Indonesia (UKRI) yang bekerja sebagai Fullstack Developer (backend Laravel/PHP + MySQL, frontend React). UI/UX design adalah keahlian sampingannya: dia biasa merancang UI sendiri di Figma.
 
 Skill:
 HTML, CSS, JavaScript, React, Laravel, PHP, MySQL, Python, Docker, Figma, dan WordPress.
@@ -66,10 +66,9 @@ ${message}
             model: "gemini-2.5-flash"
         });
 
+        // Pertanyaan sudah ada di akhir prompt, jadi cukup kirim prompt saja
         const result =
-            await model.generateContent(
-                `${prompt}\n\nPertanyaan: ${message}`
-            );
+            await model.generateContent(prompt);
 
         res.status(200).json({
             reply: result.response.text()
