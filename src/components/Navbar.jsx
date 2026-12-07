@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { NameCursor } from "./Icons.jsx";
 
 const links = [
@@ -43,7 +44,12 @@ export default function Navbar() {
   const active = useActiveSection(ids);
 
   return (
-    <header className="nav-wrap">
+    <motion.header
+      className="nav-wrap"
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, delay: document.documentElement.classList.contains("intro") ? 1.3 : 0.1, ease: [0.2, 0.7, 0.2, 1] }}
+    >
       <nav className="nav">
         {links.map((link) => (
           <a
@@ -52,11 +58,16 @@ export default function Navbar() {
             className={`nav-link ${active === link.id ? "is-active" : ""}`}
             aria-current={active === link.id ? "true" : undefined}
           >
-            {link.label}
-            {active === link.id && <NameCursor label="Alya" color="var(--accent)" className="nav-cursor" />}
+            {/* Kapsul navy yang geser mulus ke menu aktif, bawa kursor "Alya" */}
+            {active === link.id && (
+              <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }}>
+                <NameCursor label="Alya" color="var(--accent)" className="nav-cursor" />
+              </motion.span>
+            )}
+            <span className="nav-label">{link.label}</span>
           </a>
         ))}
       </nav>
-    </header>
+    </motion.header>
   );
 }

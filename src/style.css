@@ -215,9 +215,10 @@ a {
   color: var(--white);
 }
 
+/* di bawah kapsul, nunjuk ke atas (kalau di atas, kepotong tepi layar) */
 .nav-cursor {
-  top: -30px;
-  left: 60%;
+  top: calc(100% - 6px);
+  left: 70%;
   animation: bob 2.4s ease-in-out infinite;
 }
 
@@ -695,7 +696,6 @@ a {
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 16px 36px rgba(20, 35, 75, 0.1);
 }
 
@@ -1166,6 +1166,236 @@ a {
   }
 }
 
+/* ============ Animasi tambahan ============ */
+/* Judul per kata: tiap kata keluar dari balik "garis" */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em; /* ruang buat huruf g, y, p */
+  margin-bottom: -0.14em;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Kapsul navy yang geser di navbar & tab */
+.nav-link,
+.tab {
+  isolation: isolate;
+  position: relative;
+}
+
+.nav-pill,
+.tab-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--navy);
+}
+
+.nav-pill {
+  border-radius: 999px;
+}
+
+.tab-pill {
+  border-radius: 10px;
+}
+
+.nav-link.is-active,
+.tab.is-active {
+  background: transparent;
+  color: var(--white);
+}
+
+.nav-link.is-active:hover,
+.tab.is-active:hover {
+  background: transparent;
+}
+
+/* Elemen magnet */
+.magnetic {
+  display: inline-flex;
+}
+
+.contact-form .magnetic {
+  align-self: flex-start;
+}
+
+/* Tirai pembuka */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--navy);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.intro-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(40px, 8vw, 96px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.intro-bar {
+  width: min(320px, 60vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  transform-origin: left;
+}
+
+.intro-role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: #c9d3ea;
+}
+
+/* selama tirai main, animasi muncul di hero ditunda sampai tirainya naik */
+html.intro .hero .reveal {
+  transition-delay: calc(var(--delay, 0ms) + 1.3s);
+}
+
+/* Kursor pengikut (cuma di perangkat ber-mouse) */
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999;
+  border-radius: 50%;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid rgba(20, 35, 75, 0.45);
+  background: rgba(47, 75, 143, 0.06);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--navy);
+}
+
+/* Pita berjalan berisi tools */
+/* marquee miring sengaja lebih lebar dari layar; potong di tepi biar nggak ada scroll ke samping */
+main {
+  overflow-x: clip;
+}
+
+.marquee {
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+  padding: 18px 0;
+  transform: rotate(-1.5deg);
+  margin: 10px -20px 40px;
+  box-shadow: 0 14px 30px rgba(20, 35, 75, 0.18);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-row {
+  display: flex;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(18px, 2.2vw, 26px);
+  white-space: nowrap;
+}
+
+.marquee-item svg {
+  color: #9fb3e0;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Angka di Tentang */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.stat strong {
+  font-family: var(--font-head);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.stat > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Kartu project: miring 3D + gambar zoom saat hover */
+.project-tilt {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  transform-style: preserve-3d;
+}
+
+.project-shot {
+  overflow: hidden;
+}
+
+.project-shot img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-card:hover .project-shot img {
+  transform: scale(1.05);
+}
+
+.stack-item {
+  cursor: default;
+}
+
 /* ============ HP & tablet ============ */
 @media (max-width: 760px) {
   .container {
@@ -1209,6 +1439,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+
   .reveal,
   .gallery-item {
     opacity: 1 !important;

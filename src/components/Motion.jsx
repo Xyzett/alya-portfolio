@@ -1,0 +1,129 @@
+// Kumpulan komponen animasi yang dipakai di banyak section.
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+
+const ease = [0.2, 0.7, 0.2, 1];
+
+// Apakah intro (tirai pembuka) sedang/akan main. Diset di main.jsx sebelum render.
+export const introPlaying = () =>
+  typeof document !== "undefined" && document.documentElement.classList.contains("intro");
+
+/* Judul yang muncul kata per kata dari bawah (seperti keluar dari balik garis) */
+export function SplitText({ as = "h2", text, className = "", delay = 0, amount = 0.5 }) {
+  const Tag = motion[as];
+  const words = text.split(" ");
+  return (
+    <Tag
+      className={className}
+      aria-label={text}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount }}
+      transition={{ staggerChildren: 0.06, delayChildren: delay }}
+    >
+      {words.map((word, i) => (
+        <span key={i} aria-hidden="true">
+          <span className="word-mask">
+            <motion.span
+              className="word"
+              variants={{ hidden: { y: "115%" }, show: { y: "0%", transition: { duration: 0.75, ease } } }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/* Elemen yang "ketarik" sedikit ke arah mouse (tombol, ikon) */
+export function Magnetic({ children, strength = 0.3 }) {
+  const ref = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 220, damping: 16 });
+  const sy = useSpring(y, { stiffness: 220, damping: 16 });
+
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((e.clientX - (r.left + r.width / 2)) * strength);
+    y.set((e.clientY - (r.top + r.height / 2)) * strength);
+  };
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.span ref={ref} className="magnetic" style={{ x: sx, y: sy }} onPointerMove={onMove} onPointerLeave={reset}>
+      {children}
+    </motion.span>
+  );
+}
+
+/* Miring 3D mengikuti posisi mouse */
+export function Tilt({ children, className = "", max = 7 }) {
+  const ref = useRef(null);
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 180, damping: 18 });
+  const sry = useSpring(ry, { stiffness: 180, damping: 18 });
+
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = ref.current.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(px * max * 2);
+    rx.set(-py * max * 2);
+  };
+  const reset = () => {
+    rx.set(0);
+    ry.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* Angka yang menghitung naik saat terlihat */
+export function CountUp({ to, duration = 1.4 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.8 });
+  const reduce = useReducedMotion();
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) {
+      setValue(to);
+      return;
+    }
+    const controls = animate(0, to, { duration, ease, onUpdate: (v) => setValue(Math.round(v)) });
+    return () => controls.stop();
+  }, [inView, to, duration, reduce]);
+
+  return (
+    <span ref={ref} aria-label={String(to)}>
+      {value}
+    </span>
+  );
+}
+
+/* Muncul halus dari bawah saat terlihat (versi framer-motion, dipakai untuk list) */
+export const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
+};

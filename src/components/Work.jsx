@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { certificates, gallery, projects } from "../data.js";
 import { Icon, NameCursor } from "./Icons.jsx";
 import Reveal, { useReveal } from "./Reveal.jsx";
+import { SplitText, Tilt } from "./Motion.jsx";
 
 let topZ = 10; // foto yang terakhir digeser selalu di paling atas
 
@@ -62,7 +64,17 @@ function GalleryItem({ item, index, shown }) {
 
 function ProjectCard({ project, delay }) {
   return (
-    <Reveal as="article" className="project-card" delay={delay}>
+    // layout: kartu geser mulus ke posisi barunya waktu tab diganti
+    <motion.article
+      layout
+      className="project-card"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.25 } }}
+      transition={{ duration: 0.7, delay: delay / 1000, ease: [0.2, 0.7, 0.2, 1] }}
+    >
+      <Tilt className="project-tilt" max={4}>
       <div className="project-shot">
         <img src={project.image} alt={project.title} loading="lazy" />
       </div>
@@ -87,7 +99,8 @@ function ProjectCard({ project, delay }) {
           </div>
         </div>
       </div>
-    </Reveal>
+      </Tilt>
+    </motion.article>
   );
 }
 
@@ -115,7 +128,7 @@ export default function Work() {
       <Reveal className="section-head">
         <div>
           <p className="eyebrow">// project</p>
-          <h2>Karya</h2>
+          <SplitText text="Karya" />
         </div>
         <div className="tabs" role="tablist">
           {tabs.map((t) => (
@@ -127,7 +140,11 @@ export default function Work() {
               className={`tab ${tab === t.id ? "is-active" : ""}`}
               onClick={() => setTab(t.id)}
             >
-              {t.label}
+              {/* kapsul navy yang geser ke tab aktif */}
+              {tab === t.id && (
+                <motion.span layoutId="tab-pill" className="tab-pill" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
+              )}
+              <span className="tab-label">{t.label}</span>
             </button>
           ))}
         </div>
@@ -144,11 +161,13 @@ export default function Work() {
           ))}
         </div>
       ) : (
-        <div className="project-grid">
-          {visible.map((p, i) => (
-            <ProjectCard key={p.title} project={p} delay={(i % 2) * 120} />
-          ))}
-        </div>
+        <motion.div layout className="project-grid">
+          <AnimatePresence mode="popLayout">
+            {visible.map((p, i) => (
+              <ProjectCard key={p.title} project={p} delay={(i % 2) * 120} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       )}
     </section>
   );

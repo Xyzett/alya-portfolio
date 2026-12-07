@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { profile } from "../data.js";
-import Reveal from "./Reveal.jsx";
+import { motion } from "framer-motion";
+import { Magnetic, SplitText } from "./Motion.jsx";
 
 const FORMSPREE_URL = "https://formspree.io/f/mgoqqerp";
 
@@ -28,9 +29,16 @@ export default function Contact() {
 
   return (
     <section className="section container" id="contact">
-      <Reveal className="contact-card">
+      {/* kotak navy membesar pelan dari tengah */}
+      <motion.div
+        className="contact-card"
+        initial={{ opacity: 0, scale: 0.92, y: 40 }}
+        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+      >
         <div className="contact-intro">
-          <h2>Ada project yang mau dibikin bareng?</h2>
+          <SplitText text="Ada project yang mau dibikin bareng?" />
           <p>Kirim pesan lewat form ini, email langsung, atau tanya dulu ke asisten AI-ku di pojok kanan bawah.</p>
           <a href={`mailto:${profile.email}`} className="contact-email">
             {profile.email}
@@ -51,13 +59,15 @@ export default function Contact() {
             Pesan
             <textarea name="message" rows="4" required></textarea>
           </label>
-          <button type="submit" className="btn btn-light" disabled={status === "sending"}>
-            {status === "sending" ? "Mengirim..." : "Kirim pesan"}
-          </button>
+          <Magnetic strength={0.2}>
+            <button type="submit" className="btn btn-light" disabled={status === "sending"}>
+              {status === "sending" ? "Mengirim..." : "Kirim pesan"}
+            </button>
+          </Magnetic>
           {status === "sent" && <p className="form-note">Pesan terkirim, makasih! Aku balas secepatnya.</p>}
           {status === "error" && <p className="form-note">Gagal kirim. Cek koneksi internet atau email langsung ya.</p>}
         </form>
-      </Reveal>
+      </motion.div>
     </section>
   );
 }
