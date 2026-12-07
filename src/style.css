@@ -784,15 +784,290 @@ a {
 
 /* ============ Tentang ============ */
 .about {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.about-main {
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 56px;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 44px;
 }
 
 .about-text {
-  flex: 1 1 480px;
   min-width: 0;
+}
+
+/* kolom lanyard nempel di layar selama About Me di-scroll */
+.about-lanyard {
+  position: sticky;
+  z-index: 3; /* kartu yang ditarik selalu di atas teks */
+  top: 0;
+  height: min(100vh, 780px);
+  margin-top: -60px; /* tali nyambung dari atas section */
+}
+
+@media (max-width: 860px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-lanyard {
+    position: relative;
+    height: 540px;
+  }
+}
+
+/* ---- Lanyard + kartu ID ---- */
+.lanyard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.lanyard-strap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lanyard-strap path {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 18;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lanyard-strap text {
+  fill: #fff;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.id-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 230px;
+  height: 330px;
+  transform-origin: 50% 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  opacity: 0;
+  perspective: 1000px;
+  outline: none;
+}
+
+.lanyard.is-ready .id-card {
+  opacity: 1;
+}
+
+.lanyard.is-dragging .id-card {
+  cursor: grabbing;
+}
+
+.id-card:focus-visible .id-face {
+  outline: 3px solid var(--navy-2);
+  outline-offset: 3px;
+}
+
+/* klip logam yang nyambungin tali ke kartu */
+.id-clip {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  z-index: 2;
+  width: 30px;
+  height: 26px;
+  margin-left: -15px;
+  border-radius: 6px 6px 8px 8px;
+  background: linear-gradient(#d5dbe6, #98a2b6);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 2px 4px rgba(20, 35, 75, 0.2);
+}
+
+.id-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.id-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.id-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 22px 40px rgba(20, 35, 75, 0.22), 0 0 0 1px rgba(20, 35, 75, 0.08);
+}
+
+.id-front {
+  background: var(--white);
+}
+
+.id-slot {
+  display: block;
+  width: 46px;
+  height: 7px;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: inset 0 1px 2px rgba(20, 35, 75, 0.3);
+}
+
+.id-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 12px 14px 10px;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.id-top .id-slot {
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  margin-left: -23px;
+  background: #0d1838;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.id-photo {
+  flex: 1;
+  min-height: 0;
+  margin: 12px 12px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.id-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  pointer-events: none;
+}
+
+.id-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 6px;
+}
+
+.id-info strong {
+  font-family: var(--font-head);
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+.id-info span {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.id-info .id-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.id-barcode {
+  height: 18px;
+  margin: 2px 14px 12px;
+  background: repeating-linear-gradient(90deg, var(--navy) 0 2px, transparent 2px 4px, var(--navy) 4px 5px, transparent 5px 8px, var(--navy) 8px 11px, transparent 11px 13px);
+  opacity: 0.85;
+}
+
+.id-back {
+  transform: rotateY(180deg);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 18px;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(circle at 30% 20%, var(--navy-2), var(--navy) 70%);
+}
+
+.id-back > .id-slot {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  margin-left: -23px;
+  background: #0d1838;
+}
+
+.id-back-name {
+  font-family: var(--font-head);
+  font-size: 22px;
+}
+
+.id-back-sub,
+.id-back-mail,
+.id-back-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.id-back-mail {
+  word-break: break-all;
+}
+
+.id-back-hint {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.id-back-stats {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.id-back-stats b {
+  font-family: var(--font-head);
+  font-size: 22px;
+  margin-right: 4px;
+}
+
+.lanyard-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .about-text h2 {

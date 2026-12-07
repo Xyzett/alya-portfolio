@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { education, internships, organizations, projects, stack } from "../data.js";
 import Reveal from "./Reveal.jsx";
+import Lanyard from "./Lanyard.jsx";
 import { CountUp, SplitText, fadeUp } from "./Motion.jsx";
 
 // Angka diambil langsung dari data, bukan karangan
@@ -57,6 +58,11 @@ const groups = [
 export default function About() {
   return (
     <section className="section container about" id="about">
+      <div className="about-lanyard">
+        <Lanyard />
+      </div>
+
+      <div className="about-main">
       <div className="about-text">
         <SplitText text="Kenalan dulu, aku Alya." />
         <Reveal as="p" delay={150}>
@@ -100,6 +106,7 @@ export default function About() {
             </motion.ul>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );

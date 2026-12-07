@@ -6,6 +6,8 @@ export const profile = {
   role: "Fullstack Developer",
   city: "Bandung",
   photo: "/assets/profile.jpg",
+  // foto buat kartu ID di About Me (beda dari foto Home). Belum ada file-nya = pakai foto Home dulu
+  aboutPhoto: "/assets/about.jpg",
   cv: "/assets/CV_AlyaFauziah.pdf",
   email: "alyaafauziahhhh@gmail.com",
 };
