@@ -22,12 +22,24 @@ export const socials = [
 export const projects = [
   {
     title: "Smart Attendance ORMAWA",
+    slug: "smart-attendance-ormawa",
     type: "fullstack",
     role: "Fullstack developer",
     image: "/assets/presensi-ormawa.png",
     tags: ["Laravel", "MySQL", "PHP", "JavaScript"],
     description:
-      "Website smart attendance untuk manajemen presensi kegiatan ORMAWA UKRI, dari rancangan Figma sampai sistemnya jalan.",
+      "Sistem presensi digital untuk kegiatan ORMAWA UKRI, menggantikan presensi manual berbasis kertas. Panitia membagikan barcode atau tautan kepada peserta, peserta memindai dan mengisi formulir, kemudian menandatangani langsung pada kanvas digital. Saya mengembangkan sistem ini secara fullstack, mulai dari frontend hingga backend.",
+    // Halaman detail. null = belum ada datanya (tampil "[isi nanti]")
+    detail: {
+      problem: "Presensi manual berbasis kertas.",
+      features: [
+        "Panitia membagikan barcode atau tautan kepada peserta",
+        "Peserta memindai dan mengisi formulir",
+        "Peserta menandatangani langsung pada kanvas digital",
+      ],
+      result: null,
+      screenshots: [],
+    },
     links: [
       { label: "GitHub", url: "https://github.com/Xyzett/Presensi-Ormawa" },
       {
@@ -38,12 +50,19 @@ export const projects = [
   },
   {
     title: "SI Koran Mandala",
+    slug: "si-koran-mandala",
     type: "fullstack",
     role: "Fullstack developer",
     image: "/assets/korman.png",
     tags: ["PHP", "MySQL", "Docker", "Figma"],
     description:
-      "Sistem informasi portal berita Koran Mandala. Aku pegang desain UI sekaligus pengembangan web-nya.",
+      "Sistem informasi untuk pengelolaan Koran Mandala, mencakup absensi redaksi, inventaris aset, dan pengelolaan bisnis. Saya bertanggung jawab pada bagian frontend dan UI/UX.",
+    detail: {
+      problem: null,
+      features: ["Absensi redaksi", "Inventaris aset", "Pengelolaan bisnis"],
+      result: null,
+      screenshots: [],
+    },
     links: [
       { label: "GitHub", url: "https://github.com/Xyzett/korman" },
       {
@@ -54,12 +73,19 @@ export const projects = [
   },
   {
     title: "Website HMSI UKRI",
+    slug: "website-hmsi-ukri",
     type: "uiux",
     role: "UI/UX + WordPress",
     image: "/assets/hmsi-ukri.png",
     tags: ["Figma", "WordPress"],
     description:
-      "Perancangan UI/UX dan implementasi website Himpunan Mahasiswa Sistem Informasi UKRI menggunakan WordPress.",
+      "Website profil Himpunan Mahasiswa Sistem Informasi UKRI yang dibangun dengan WordPress. Saya merancang tampilannya di Figma, kemudian mengimplementasikannya ke WordPress tanpa penulisan kode.",
+    detail: {
+      problem: null,
+      features: ["Rancangan tampilan di Figma", "Implementasi ke WordPress tanpa penulisan kode"],
+      result: null,
+      screenshots: [],
+    },
     links: [
       {
         label: "Figma",
@@ -69,12 +95,19 @@ export const projects = [
   },
   {
     title: "Ayo Bantu Redesign",
+    slug: "ayo-bantu-redesign",
     type: "uiux",
     role: "UI/UX designer",
     image: "/assets/ayo-bantu.png",
     tags: ["Figma", "UX Research", "Prototyping"],
     description:
-      'Redesign UI/UX aplikasi "Ayo Bantu" supaya tampilannya lebih rapi dan lebih enak dipakai.',
+      "Redesain UI/UX aplikasi Ayo Bantu, mencakup pembaruan tampilan, penambahan mode gelap, dan pengembangan fitur agar aplikasi lebih mudah digunakan.",
+    detail: {
+      problem: null,
+      features: ["Pembaruan tampilan", "Penambahan mode gelap", "Pengembangan fitur agar aplikasi lebih mudah digunakan"],
+      result: null,
+      screenshots: [],
+    },
     links: [
       {
         label: "Figma",

@@ -745,20 +745,54 @@ a {
   color: var(--navy-2);
 }
 
-.project-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 13.5px;
+/* seluruh kartu jadi link ke halaman detail */
+.project-tilt {
+  position: relative;
 }
 
-.project-links {
-  display: flex;
-  gap: 8px;
+.project-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 18px;
+}
+
+.project-link:focus-visible {
+  outline: none;
+}
+
+.project-link:focus-visible::after {
+  outline: 3px solid var(--navy-2);
+  outline-offset: -3px;
+}
+
+.project-card {
+  cursor: pointer;
+}
+
+.project-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--navy);
+}
+
+.project-more span {
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover .project-more span {
+  transform: translateX(5px);
 }
 
 .cert-grid {
@@ -2214,4 +2248,198 @@ main {
 .gallery-section .gallery {
   margin-top: 0;
   margin-bottom: 0;
+}
+
+/* ============ Halaman detail project (/project/:slug) ============ */
+.pd {
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.pd-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 20px 12px 0;
+  pointer-events: none;
+}
+
+.pd-back {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px rgba(20, 35, 75, 0.1);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pd-back:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.pd-back span {
+  transition: transform 0.2s ease;
+}
+
+.pd-back:hover span {
+  transform: translateX(-4px);
+}
+
+.pd-wrap {
+  padding-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.pd-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pd-head h1 {
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.02;
+  color: var(--navy);
+}
+
+.pd-role {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.pd-role .mono {
+  margin-right: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pd-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pd-hero-shot {
+  padding: 20px 20px 0;
+  border-radius: 22px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.pd-hero-shot img {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px 12px 0 0;
+}
+
+.pd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pd-block {
+  padding: 24px 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.pd-grid .pd-block:first-child {
+  grid-column: 1 / -1;
+}
+
+.pd-block-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.pd-block p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.pd-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.pd-list li::marker {
+  color: var(--navy-2);
+}
+
+.pd-later {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1.5px dashed var(--muted);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pd-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+
+.pd-shots img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.pd-shot-empty {
+  display: grid;
+  place-items: center;
+  height: 220px;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.pd-missing {
+  padding-top: 120px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .pd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

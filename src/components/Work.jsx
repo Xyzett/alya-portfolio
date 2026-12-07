@@ -5,6 +5,7 @@ import { Icon, NameCursor } from "./Icons.jsx";
 import Reveal, { useReveal } from "./Reveal.jsx";
 import { Tilt } from "./Motion.jsx";
 import PortfolioScene from "./PortfolioScene.jsx";
+import { Link } from "../router.jsx";
 
 let topZ = 10; // foto yang terakhir digeser selalu di paling atas
 
@@ -87,18 +88,16 @@ function ProjectCard({ project, delay }) {
             </span>
           ))}
         </div>
-        <h3>{project.title}</h3>
+        <h3>
+          {/* seluruh kartu bisa diklik (link-nya melebar nutupin kartu lewat CSS) */}
+          <Link to={`/project/${project.slug}`} className="project-link">
+            {project.title}
+          </Link>
+        </h3>
         <p>{project.description}</p>
-        <div className="project-foot">
-          <span className="muted">Peran: {project.role}</span>
-          <div className="project-links">
-            {project.links.map((link) => (
-              <a key={link.label} href={link.url} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
-                {link.label} <Icon name="external" size={15} />
-              </a>
-            ))}
-          </div>
-        </div>
+        <span className="project-more">
+          Lihat detail <span aria-hidden="true">→</span>
+        </span>
       </div>
       </Tilt>
     </motion.article>
@@ -121,7 +120,7 @@ export default function Work() {
       {/* tulisan PORTOFOLIO 3D, di-scroll masuk ke hurufnya */}
       <PortfolioScene count={projects.length} />
 
-      <div className="section container work-body">
+      <div className="section container work-body" id="projects">
         <Reveal className="section-head work-head">
           <div className="tabs" role="tablist">
             {tabs.map((t) => (
