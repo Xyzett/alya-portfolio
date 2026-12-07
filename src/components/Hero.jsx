@@ -90,10 +90,14 @@ export default function Hero() {
     <section className="hero" id="home" ref={sceneRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
       <div className="hero-inner container">
         <motion.div className="hero-copy" style={s({ y: frontY, opacity: frontOpacity })}>
+          <Reveal as="p" className="hero-status">
+            <span className="hero-status-dot" aria-hidden="true" />
+            {profile.status}
+          </Reveal>
           <SplitText
             as="h1"
             className="hero-title"
-            text="Aku bangun web dari database sampai tampilannya."
+            text="Developer yang ngerti kebutuhan sistem dan kebutuhan pengguna."
             delay={0.1}
             play={ready}
           />
@@ -106,13 +110,13 @@ export default function Hero() {
           </Reveal>
           <Reveal className="hero-actions" delay={450}>
             <Magnetic>
-              <a href="#work" className="btn btn-primary">
-                Lihat karya <Icon name="arrow" size={18} />
+              <a href={profile.cv} target="_blank" rel="noreferrer" className="btn btn-primary" onClick={trackCVDownload}>
+                Download CV
               </a>
             </Magnetic>
             <Magnetic>
-              <a href={profile.cv} target="_blank" rel="noreferrer" className="btn btn-outline" onClick={trackCVDownload}>
-                Download CV
+              <a href="#work" className="btn btn-outline">
+                View portfolio <Icon name="arrow" size={18} />
               </a>
             </Magnetic>
           </Reveal>

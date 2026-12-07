@@ -4,6 +4,8 @@
 export const profile = {
   name: "Alya Fauziah",
   role: "Fullstack Developer",
+  // badge status kecil di atas headline Home
+  status: "Open for internship",
   city: "Bandung",
   photo: "/assets/profile.jpg",
   // foto buat kartu ID di About Me (beda dari foto Home). Belum ada file-nya = pakai foto Home dulu

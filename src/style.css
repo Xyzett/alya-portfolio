@@ -264,6 +264,45 @@ a {
   margin: 0;
 }
 
+/* badge status di atas headline */
+.hero-status {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.hero-status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a559;
+}
+
+.hero-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22a559;
+  animation: status-ping 2s ease-out infinite;
+}
+
+@keyframes status-ping {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
 .hero-meta {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -430,6 +469,12 @@ a {
   /* isi kolom kiri dipecah supaya foto bisa nyelip di antara judul dan intro */
   .hero-copy {
     display: contents;
+  }
+
+  .hero-status {
+    order: 0;
+    justify-self: center;
+    font-size: 11.5px;
   }
 
   .hero-title {
