@@ -6,14 +6,16 @@ const ease = [0.2, 0.7, 0.2, 1];
 const zoomEase = [0.7, 0, 0.3, 1];
 const devicon = (name) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
 
-// Jadwal (detik). Total maksimal 2 detik.
+// Jadwal (detik). Total ±3 detik.
 const T = {
-  lidOpen: 0.15, // laptop tertutup sebentar, lalu tutupnya kebuka (0.4 detik)
-  screenOn: 0.45, // layar nyala
-  welcome: 0.5, // tulisan besar di bawah laptop
-  zoom: 1.1, // layar nge-zoom jadi hero (0.45 detik)
-  heroIn: 1.3, // hero mulai muncul di balik layar yang lagi nge-zoom
-  end: 1.5, // lapisan intro mulai hilang (fade 0.25 detik) -> selesai ±1.75 detik
+  lidOpen: 0.35, // laptop tertutup sebentar, lalu tutupnya kebuka
+  lidDur: 0.65,
+  screenOn: 0.95, // layar nyala
+  welcome: 1.2, // tulisan besar di bawah laptop (tampil ±0,9 detik)
+  zoom: 2.1, // layar nge-zoom jadi hero
+  zoomDur: 0.6,
+  heroIn: 2.45, // hero mulai muncul di balik layar yang lagi nge-zoom
+  end: 2.75, // lapisan intro mulai hilang (fade 0.25 detik) -> selesai ±3 detik
 };
 
 // Pemanis di pinggir: samar, abu-abu muda. side = kiri/kanan, y = posisi atas (%)
@@ -132,14 +134,14 @@ export default function Intro() {
               className="intro-laptop"
               style={zooming ? { originX: zoom.originX, originY: zoom.originY } : undefined}
               animate={zooming ? { x: zoom.x, y: zoom.y, scale: zoom.scale } : { x: 0, y: 0, scale: 1 }}
-              transition={{ duration: 0.45, ease: zoomEase }}
+              transition={{ duration: T.zoomDur, ease: zoomEase }}
             >
               <div className="lap-hinge">
                 <motion.div
                   className="lap-lid"
                   initial={{ rotateX: 86 }}
                   animate={{ rotateX: 0 }}
-                  transition={{ duration: 0.4, delay: T.lidOpen, ease: [0.3, 0.6, 0.3, 1] }}
+                  transition={{ duration: T.lidDur, delay: T.lidOpen, ease: [0.3, 0.6, 0.3, 1] }}
                 >
                   <motion.div
                     ref={screenRef}
@@ -152,7 +154,7 @@ export default function Intro() {
                       className="lap-screen-text"
                       initial={{ opacity: 0, y: 6 }}
                       animate={zooming ? { opacity: 0 } : { opacity: 1, y: 0 }}
-                      transition={zooming ? { duration: 0.15 } : { duration: 0.3, delay: T.screenOn + 0.05, ease }}
+                      transition={zooming ? { duration: 0.15 } : { duration: 0.4, delay: T.screenOn + 0.1, ease }}
                     >
                       <strong>Alya Fauziah</strong>
                       <span>Fullstack Developer</span>
@@ -167,7 +169,7 @@ export default function Intro() {
               className="intro-welcome"
               initial={{ opacity: 0, y: 16 }}
               animate={zooming ? { opacity: 0, y: 0 } : { opacity: 1, y: 0 }}
-              transition={zooming ? { duration: 0.15 } : { duration: 0.35, delay: T.welcome, ease }}
+              transition={zooming ? { duration: 0.15 } : { duration: 0.5, delay: T.welcome, ease }}
             >
               <h2>WELCOME TO MY PORTFOLIO</h2>
               <p>
