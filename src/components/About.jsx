@@ -1,10 +1,11 @@
 import { organizations, stack } from "../data.js";
 import { Icon } from "./Icons.jsx";
+import Reveal from "./Reveal.jsx";
 
 export default function About() {
   return (
     <section className="section container about" id="about">
-      <div className="about-text">
+      <Reveal className="about-text">
         <p className="eyebrow">// tentang</p>
         <h2>Dari tabel database sampai tombol yang diklik.</h2>
         <p>
@@ -18,9 +19,9 @@ export default function About() {
             <li key={org}>{org}</li>
           ))}
         </ul>
-      </div>
+      </Reveal>
 
-      <div className="stack-panel">
+      <Reveal className="stack-panel" delay={150}>
         <div className="stack-head">
           <span>Stack</span>
           <span className="mono muted">yang aku pakai</span>
@@ -39,7 +40,7 @@ export default function About() {
             ))}
           </div>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

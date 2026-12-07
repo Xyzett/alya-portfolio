@@ -1,5 +1,6 @@
 import { profile, socials } from "../data.js";
 import { Icon, NameCursor } from "./Icons.jsx";
+import Reveal from "./Reveal.jsx";
 
 function trackCVDownload() {
   window.gtag?.("event", "download_cv", {
@@ -12,24 +13,26 @@ export default function Hero() {
   return (
     <section className="hero container" id="home">
       <div className="hero-text">
-        <div className="terminal-chip">
+        <Reveal className="terminal-chip">
           <span className="muted">~/alya $</span>
           <span>whoami</span>
           <span className="caret" />
-        </div>
+        </Reveal>
 
-        <h1>Aku bangun web dari database sampai tampilannya.</h1>
+        <Reveal as="h1" delay={120}>
+          Aku bangun web dari database sampai tampilannya.
+        </Reveal>
 
-        <p className="hero-meta">
+        <Reveal as="p" className="hero-meta" delay={240}>
           {profile.name} · {profile.role} · {profile.city}
-        </p>
+        </Reveal>
 
-        <p className="hero-desc">
+        <Reveal as="p" className="hero-desc" delay={340}>
           Mahasiswa Sistem Informasi UKRI. Aku ngerjain backend pakai Laravel dan MySQL, frontend pakai React, dan
           kalau perlu desain UI-nya sendiri di Figma.
-        </p>
+        </Reveal>
 
-        <div className="hero-actions">
+        <Reveal className="hero-actions" delay={440}>
           <a href="#work" className="btn btn-primary">
             Lihat karya <Icon name="arrow" size={18} />
           </a>
@@ -42,10 +45,10 @@ export default function Hero() {
               <Icon name={s.icon} />
             </a>
           ))}
-        </div>
+        </Reveal>
       </div>
 
-      <div className="hero-photo">
+      <Reveal className="hero-photo" delay={250}>
         <figure className="polaroid">
           <img src={profile.photo} alt={`Foto ${profile.name}`} />
           <figcaption>
@@ -54,7 +57,7 @@ export default function Hero() {
           </figcaption>
         </figure>
         <NameCursor label="hai, aku Alya" className="hero-cursor" />
-      </div>
+      </Reveal>
     </section>
   );
 }

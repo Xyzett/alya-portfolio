@@ -9,6 +9,7 @@ import Chatbot from "./components/Chatbot.jsx";
 export default function App() {
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <Navbar />
       <main>
         <Hero />

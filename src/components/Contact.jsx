@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { profile } from "../data.js";
+import Reveal from "./Reveal.jsx";
 
 const FORMSPREE_URL = "https://formspree.io/f/mgoqqerp";
 
@@ -27,7 +28,7 @@ export default function Contact() {
 
   return (
     <section className="section container" id="contact">
-      <div className="contact-card">
+      <Reveal className="contact-card">
         <div className="contact-intro">
           <h2>Ada project yang mau dibikin bareng?</h2>
           <p>Kirim pesan lewat form ini, email langsung, atau tanya dulu ke asisten AI-ku di pojok kanan bawah.</p>
@@ -56,7 +57,7 @@ export default function Contact() {
           {status === "sent" && <p className="form-note">Pesan terkirim, makasih! Aku balas secepatnya.</p>}
           {status === "error" && <p className="form-note">Gagal kirim. Cek koneksi internet atau email langsung ya.</p>}
         </form>
-      </div>
+      </Reveal>
     </section>
   );
 }

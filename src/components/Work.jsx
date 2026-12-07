@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import { certificates, gallery, projects } from "../data.js";
 import { Icon, NameCursor } from "./Icons.jsx";
+import Reveal, { useReveal } from "./Reveal.jsx";
 
 let topZ = 10; // foto yang terakhir digeser selalu di paling atas
 
-function GalleryItem({ item }) {
+function GalleryItem({ item, index, shown }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [z, setZ] = useState(1);
   const [dragging, setDragging] = useState(false);
@@ -34,12 +35,13 @@ function GalleryItem({ item }) {
     "--r": dragging ? "0deg" : `${item.rotate}deg`,
     "--dx": `${offset.x}px`,
     "--dy": `${offset.y}px`,
+    "--delay": `${index * 90}ms`,
     zIndex: z,
   };
 
   return (
     <div
-      className={`gallery-item ${item.src ? "" : "is-empty"} ${dragging ? "is-dragging" : ""}`}
+      className={`gallery-item ${item.src ? "" : "is-empty"} ${dragging ? "is-dragging" : ""} ${shown ? "is-in" : ""}`}
       style={style}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -58,9 +60,9 @@ function GalleryItem({ item }) {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, delay }) {
   return (
-    <article className="project-card">
+    <Reveal as="article" className="project-card" delay={delay}>
       <div className="project-shot">
         <img src={project.image} alt={project.title} loading="lazy" />
       </div>
@@ -85,7 +87,7 @@ function ProjectCard({ project }) {
           </div>
         </div>
       </div>
-    </article>
+    </Reveal>
   );
 }
 
@@ -99,17 +101,18 @@ const tabs = [
 export default function Work() {
   const [tab, setTab] = useState("all");
   const visible = tab === "all" ? projects : projects.filter((p) => p.type === tab);
+  const [galleryRef, galleryShown] = useReveal(0.25);
 
   return (
     <section className="section container" id="work">
-      <div className="gallery">
+      <div className="gallery" ref={galleryRef}>
         {gallery.map((item, i) => (
-          <GalleryItem key={i} item={item} />
+          <GalleryItem key={i} item={item} index={i} shown={galleryShown} />
         ))}
         <NameCursor label="geser fotonya" className="gallery-cursor" />
       </div>
 
-      <div className="section-head">
+      <Reveal className="section-head">
         <div>
           <p className="eyebrow">// project</p>
           <h2>Karya</h2>
@@ -128,22 +131,22 @@ export default function Work() {
             </button>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       {tab === "certs" ? (
         <div className="cert-grid">
-          {certificates.map((c) => (
-            <div key={c.title} className="cert-card">
+          {certificates.map((c, i) => (
+            <Reveal key={c.title} className="cert-card" delay={i * 100}>
               <span className="eyebrow">{c.kind}</span>
               <strong>{c.title}</strong>
               <span className="muted">{c.from}</span>
-            </div>
+            </Reveal>
           ))}
         </div>
       ) : (
         <div className="project-grid">
-          {visible.map((p) => (
-            <ProjectCard key={p.title} project={p} />
+          {visible.map((p, i) => (
+            <ProjectCard key={p.title} project={p} delay={(i % 2) * 120} />
           ))}
         </div>
       )}
