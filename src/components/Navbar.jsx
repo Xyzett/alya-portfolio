@@ -40,8 +40,8 @@ function useActiveSection(ids) {
 }
 
 // urutan section di halaman (dipakai buat nentuin menu aktif)
-const ids = ["home", "about", "stack", "work", "contact"];
-// Tech stack nggak punya menu sendiri: dia pembuka Portofolio
+const ids = ["home", "about", "work", "stack", "contact"];
+// Tech stack nggak punya menu sendiri: dia lanjutan Portofolio
 const alias = { stack: "work" };
 
 export default function Navbar() {

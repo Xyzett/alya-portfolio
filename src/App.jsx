@@ -24,8 +24,8 @@ export default function App() {
         <Hero />
         <Marquee />
         <About />
-        <TechStack />
         <Work />
+        <TechStack />
         <Contact />
       </main>
       <Footer />
