@@ -66,13 +66,13 @@ export default function About() {
       <div className="about-text">
         <SplitText text="Kenalan dulu, aku Alya." />
         <Reveal as="p" delay={150}>
-          Mahasiswa S1 Sistem Informasi di Universitas Kebangsaan Republik Indonesia (UKRI), Bandung, sejak 2023.
-          Minatku di fullstack development, dan desain UI/UX jadi skill sampinganku.
+          Saya merupakan mahasiswa S1 Sistem Informasi di Universitas Kebangsaan Republik Indonesia (UKRI), Bandung.
+          Memiliki minat pada fullstack web development, mencakup pengembangan frontend, backend, serta pengelolaan
+          database.
         </Reveal>
         <Reveal as="p" delay={250}>
-          Aku suka bagian di balik layar: ngerancang database, bikin logika di backend, lalu nyambungin semuanya ke
-          tampilan yang enak dipakai. Karena bisa desain juga, aku sering bikin rancangan UI-nya sendiri di Figma
-          sebelum mulai ngoding.
+          Selain pengembangan aplikasi web, saya juga memiliki kemampuan UI/UX Design menggunakan Figma untuk merancang
+          antarmuka yang intuitif, fungsional, dan mudah digunakan.
         </Reveal>
 
         <div className="stats">

@@ -101,8 +101,8 @@ export default function Hero() {
             {profile.name} · {profile.role} · {profile.city}
           </Reveal>
           <Reveal as="p" className="hero-desc" delay={300}>
-            Mahasiswa Sistem Informasi UKRI. Aku ngerjain backend pakai Laravel dan MySQL, frontend pakai React, dan
-            kalau perlu desain UI-nya sendiri di Figma.
+            Mahasiswa S1 Sistem Informasi UKRI yang berfokus pada pengembangan aplikasi web secara fullstack, mulai dari
+            backend hingga frontend. Memiliki ketertarikan pada UI/UX Design.
           </Reveal>
           <Reveal className="hero-actions" delay={450}>
             <Magnetic>
