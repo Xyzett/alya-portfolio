@@ -196,7 +196,7 @@ export const internships = [
     company: "Prodi Sistem Informasi UKRI",
     detail: "Universitas Kebangsaan Republik Indonesia",
     period: "Sep – Des 2026",
-    logo: "/assets/logos/ukri.png",
+    logo: "/assets/logos/prodi-si-ukri.png",
     initials: "SI",
   },
   {
