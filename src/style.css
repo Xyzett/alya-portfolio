@@ -1707,38 +1707,55 @@ main {
   }
 }
 
-/* ============ Portofolio: judul 3D, zoom ringan ikut scroll ============ */
+/* ============ Portofolio: judul 3D, nempel di tengah, lalu masuk lewat huruf O ============ */
+/* --pf-h = tinggi blok judul (diisi dari JS). Panjang scroll "masuk huruf" = 70vh (samain dengan DIVE di JSX) */
 .pf-scene {
   position: relative;
-  padding: 112px 16px 8px; /* atas: ruang navbar */
-  display: flex;
-  justify-content: center;
-  perspective: 900px;
-  overflow: clip;
+  padding-top: 112px; /* ruang navbar */
+  height: calc(112px + var(--pf-h, 320px) + 70vh);
+  overflow-x: clip;
+  z-index: 2; /* huruf yang lagi di-zoom lewat di atas kartu (transparan, nggak ngalangin klik) */
+  pointer-events: none;
 }
 
-.pf-inner {
+.pf-block {
+  position: sticky;
+  top: calc((100vh - var(--pf-h, 320px)) / 2);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 22px;
-  will-change: transform, opacity;
+  padding: 0 16px;
+  perspective: 900px;
 }
 
 .pf-word {
   margin: 0;
   font-family: var(--font-head);
   font-weight: 700;
-  /* lebar 10 huruf ±0,72em, jadi 11vw ≈ 80% layar; dikali zoom maks 1.12 tetap muat */
+  /* lebar 10 huruf ±0,72em, jadi 11vw ≈ 80% layar */
   font-size: clamp(44px, min(11vw, 24vh), 200px);
   line-height: 1;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
   color: var(--navy);
   white-space: nowrap;
+  will-change: transform, opacity;
   /* efek 3D: tumpukan bayangan jadi "badan" huruf yang tebal */
   text-shadow: 1px 1px 0 #24386f, 2px 2px 0 #24386f, 3px 3px 0 #2a4280, 4px 4px 0 #2a4280, 5px 5px 0 #2f4b8f,
     6px 6px 0 #2f4b8f, 7px 7px 0 #34529a, 8px 8px 0 #34529a;
+}
+
+.pf-word > span {
+  position: relative;
+  display: inline-block;
+}
+
+/* penanda garis dasar huruf (buat ngitung tengah lubang O) */
+.pf-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
 }
 
 .pf-hint {
@@ -1754,8 +1771,24 @@ main {
   animation: cue-bounce 1.6s ease-in-out infinite;
 }
 
+/* kartu mulai 14vh di bawah judul yang lagi nempel, lalu naik nutupin bekasnya selama masuk huruf (70vh = DIVE) */
 .work-body {
   position: relative;
+  padding-top: 0;
+  margin-top: calc(14vh - 70vh);
+}
+
+/* animasi dimatikan: judul diam, tanpa nempel */
+.pf-scene.is-static {
+  height: auto;
+}
+
+.pf-scene.is-static .pf-block {
+  position: static;
+}
+
+.pf-scene.is-static + .work-body {
+  margin-top: 0;
   padding-top: 40px;
 }
 
