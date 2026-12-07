@@ -1312,40 +1312,156 @@ a {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  overflow: hidden;
   background: var(--navy);
   color: var(--white);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 22px;
 }
 
-.intro-name {
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+.intro-glow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(720px, 120vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgba(63, 98, 190, 0.45), transparent 62%);
+  pointer-events: none;
+}
+
+.intro-token {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1.1vw, 14px);
+  color: rgba(201, 211, 234, 0.22);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .intro-token.is-wide {
+    display: none;
+  }
+}
+
+.intro-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.6vh, 24px);
+  padding: 0 20px;
+  text-align: center;
+}
+
+.intro-laptop {
+  position: relative;
+  width: min(360px, 72vw, 44vh * 1.565);
+  color: #c9d3ea;
+}
+
+.intro-laptop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro-screen {
+  fill: #0b1533;
+}
+
+/* area layar laptop (sama dengan rect layar di SVG) */
+.intro-code {
+  position: absolute;
+  left: 17%;
+  top: 14%;
+  right: 17%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  font-family: var(--font-mono);
+  font-size: min(13px, 2.6vw, 1.6vh);
+  text-align: left;
+  color: #7ee2a8;
+  white-space: nowrap;
+}
+
+.intro-code .cmd {
+  color: #ffffff;
+}
+
+.intro-welcome {
+  margin: 0;
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: clamp(40px, 8vw, 96px);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-size: clamp(26px, min(5.4vw, 8vh), 64px);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.3em;
 }
 
-.intro-bar {
-  width: min(320px, 60vw);
-  height: 2px;
-  background: rgba(255, 255, 255, 0.6);
-  transform-origin: left;
+.intro-word {
+  white-space: nowrap;
 }
 
 .intro-role {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: clamp(12px, 1.2vw, 15px);
   color: #c9d3ea;
+}
+
+.intro-role span {
+  color: var(--accent);
+  margin: 0 6px;
+}
+
+.intro-loader {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 7vh, 64px);
+  width: min(420px, 80vw);
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #9fb3e0;
+}
+
+.intro-loader-text {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.intro-loader-track {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.intro-loader-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
 }
 
 /* selama tirai main, animasi muncul di hero ditunda sampai tirainya naik */
 html.intro .hero .reveal {
-  transition-delay: calc(var(--delay, 0ms) + 1.3s);
+  transition-delay: calc(var(--delay, 0ms) + var(--intro-delay, 1.3s));
 }
 
 /* Kursor pengikut (cuma di perangkat ber-mouse) */

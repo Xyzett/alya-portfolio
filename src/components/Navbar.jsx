@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { NameCursor } from "./Icons.jsx";
+import { INTRO_HOLD, introPlaying } from "./Motion.jsx";
 
 const links = [
   { id: "home", label: "Home" },
@@ -48,7 +49,7 @@ export default function Navbar() {
       className="nav-wrap"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, delay: document.documentElement.classList.contains("intro") ? 1.3 : 0.1, ease: [0.2, 0.7, 0.2, 1] }}
+      transition={{ duration: 0.7, delay: introPlaying() ? INTRO_HOLD + 0.15 : 0.1, ease: [0.2, 0.7, 0.2, 1] }}
     >
       <nav className="nav">
         {links.map((link) => (

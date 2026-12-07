@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { profile, socials } from "../data.js";
 import { Icon, NameCursor } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
-import { Magnetic, SplitText, Tilt, introPlaying } from "./Motion.jsx";
+import { INTRO_HOLD, Magnetic, SplitText, Tilt, introPlaying } from "./Motion.jsx";
 
 function trackCVDownload() {
   window.gtag?.("event", "download_cv", {
@@ -94,7 +94,7 @@ export default function Hero() {
             as="h1"
             className="hero-title"
             text="Aku bangun web dari database sampai tampilannya."
-            delay={intro ? 1.35 : 0.15}
+            delay={intro ? INTRO_HOLD + 0.2 : 0.15}
             amount={0.1}
           />
           <Reveal as="p" className="hero-meta" delay={150}>

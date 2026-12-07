@@ -4,6 +4,9 @@ import { animate, motion, useInView, useMotionValue, useSpring } from "framer-mo
 
 const ease = [0.2, 0.7, 0.2, 1];
 
+// Berapa detik tirai pembuka tampil sebelum naik. Hero & navbar mulai muncul setelah ini.
+export const INTRO_HOLD = 3.1;
+
 // Apakah intro (tirai pembuka) sedang/akan main. Diset di main.jsx sebelum render.
 export const introPlaying = () =>
   typeof document !== "undefined" && document.documentElement.classList.contains("intro");
