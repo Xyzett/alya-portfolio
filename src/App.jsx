@@ -4,7 +4,7 @@ import CursorFollower from "./components/CursorFollower.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import Marquee from "./components/Marquee.jsx";
-import Work from "./components/Work.jsx";
+import Work, { Gallery } from "./components/Work.jsx";
 import About from "./components/About.jsx";
 import TechStack from "./components/TechStack.jsx";
 import Contact from "./components/Contact.jsx";
@@ -26,6 +26,7 @@ export default function App() {
         <About />
         <Work />
         <TechStack />
+        <Gallery />
         <Contact />
       </main>
       <Footer />

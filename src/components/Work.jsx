@@ -115,7 +115,6 @@ const tabs = [
 export default function Work() {
   const [tab, setTab] = useState("all");
   const visible = tab === "all" ? projects : projects.filter((p) => p.type === tab);
-  const [galleryRef, galleryShown] = useReveal(0.25);
 
   return (
     <section className="work" id="work">
@@ -163,13 +162,21 @@ export default function Work() {
             </AnimatePresence>
           </motion.div>
         )}
+      </div>
+    </section>
+  );
+}
 
-        <div className="gallery work-gallery" ref={galleryRef}>
-          {gallery.map((item, i) => (
-            <GalleryItem key={i} item={item} index={i} shown={galleryShown} />
-          ))}
-          <NameCursor label="geser fotonya" className="gallery-cursor" />
-        </div>
+// Galeri foto kegiatan (bisa digeser), section sendiri setelah Tech Stack
+export function Gallery() {
+  const [galleryRef, galleryShown] = useReveal(0.25);
+  return (
+    <section className="section container gallery-section" id="gallery" aria-label="Galeri">
+      <div className="gallery" ref={galleryRef}>
+        {gallery.map((item, i) => (
+          <GalleryItem key={i} item={item} index={i} shown={galleryShown} />
+        ))}
+        <NameCursor label="geser fotonya" className="gallery-cursor" />
       </div>
     </section>
   );

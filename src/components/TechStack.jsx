@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { stack } from "../data.js";
+import { SplitText } from "./Motion.jsx";
 
 // kartu logo "loncat" masuk satu per satu
 const popIn = {
@@ -9,10 +10,11 @@ const popIn = {
 
 const items = stack.flatMap((g) => g.items);
 
-// Tech stack: cuma logo + nama tool, tanpa kalimat. Letaknya setelah Portofolio.
+// Tech stack: judul + logo & nama tool, tanpa kalimat. Letaknya setelah kartu project, sebelum galeri.
 export default function TechStack() {
   return (
-    <section className="section container techstack" id="stack" aria-label="Tech stack">
+    <section className="section container techstack" id="stack">
+      <SplitText text="TECH STACK" className="ts-title" />
       <motion.ul
         className="ts-grid"
         initial="hidden"
