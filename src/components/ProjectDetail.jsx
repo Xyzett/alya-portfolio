@@ -72,7 +72,7 @@ export default function ProjectDetail({ slug }) {
           </div>
           <h1>{project.title}</h1>
           <p className="pd-role">
-            <span className="mono">Peran</span> {project.role}
+            <span className="mono">ROLE</span> {project.role}
           </p>
           <div className="pd-links">
             {project.links.map((link) => (
@@ -88,7 +88,7 @@ export default function ProjectDetail({ slug }) {
         </motion.div>
 
         <div className="pd-grid">
-          <Block title="Ringkasan" delay={0.15}>
+          <Block title="Deskripsi" delay={0.15}>
             <p>{project.description}</p>
           </Block>
 

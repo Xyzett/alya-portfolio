@@ -27,6 +27,8 @@ export const projects = [
     role: "Fullstack developer",
     image: "/assets/presensi-ormawa.png",
     tags: ["Laravel", "MySQL", "PHP", "JavaScript"],
+    // summary = teks singkat di kartu; description = teks lengkap di halaman detail
+    summary: "Sistem presensi digital untuk kegiatan ORMAWA UKRI, menggantikan presensi manual berbasis kertas.",
     description:
       "Sistem presensi digital untuk kegiatan ORMAWA UKRI, menggantikan presensi manual berbasis kertas. Panitia membagikan barcode atau tautan kepada peserta, peserta memindai dan mengisi formulir, kemudian menandatangani langsung pada kanvas digital. Saya mengembangkan sistem ini secara fullstack, mulai dari frontend hingga backend.",
     // Halaman detail. null = belum ada datanya (tampil "[isi nanti]")
@@ -55,6 +57,7 @@ export const projects = [
     role: "Fullstack developer",
     image: "/assets/korman.png",
     tags: ["PHP", "MySQL", "Docker", "Figma"],
+    summary: "Sistem informasi untuk pengelolaan Koran Mandala, mencakup absensi redaksi, inventaris aset, dan pengelolaan bisnis.",
     description:
       "Sistem informasi untuk pengelolaan Koran Mandala, mencakup absensi redaksi, inventaris aset, dan pengelolaan bisnis. Saya bertanggung jawab pada bagian frontend dan UI/UX.",
     detail: {
@@ -78,6 +81,7 @@ export const projects = [
     role: "UI/UX + WordPress",
     image: "/assets/hmsi-ukri.png",
     tags: ["Figma", "WordPress"],
+    summary: "Website profil Himpunan Mahasiswa Sistem Informasi UKRI yang dibangun dengan WordPress.",
     description:
       "Website profil Himpunan Mahasiswa Sistem Informasi UKRI yang dibangun dengan WordPress. Saya merancang tampilannya di Figma, kemudian mengimplementasikannya ke WordPress tanpa penulisan kode.",
     detail: {
@@ -100,6 +104,7 @@ export const projects = [
     role: "UI/UX designer",
     image: "/assets/ayo-bantu.png",
     tags: ["Figma", "UX Research", "Prototyping"],
+    summary: "Redesain UI/UX aplikasi Ayo Bantu.",
     description:
       "Redesain UI/UX aplikasi Ayo Bantu, mencakup pembaruan tampilan, penambahan mode gelap, dan pengembangan fitur agar aplikasi lebih mudah digunakan.",
     detail: {

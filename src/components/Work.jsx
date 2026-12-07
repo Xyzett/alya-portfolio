@@ -94,10 +94,15 @@ function ProjectCard({ project, delay }) {
             {project.title}
           </Link>
         </h3>
-        <p>{project.description}</p>
-        <span className="project-more">
-          Lihat detail <span aria-hidden="true">→</span>
-        </span>
+        <p>{project.summary}</p>
+        <div className="project-foot">
+          <span className="project-role">
+            <span className="mono">ROLE</span> {project.role}
+          </span>
+          <span className="project-more">
+            Lihat detail <span aria-hidden="true">→</span>
+          </span>
+        </div>
       </div>
       </Tilt>
     </motion.article>
