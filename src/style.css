@@ -232,116 +232,121 @@ a {
 }
 
 /* ============ Hero ============ */
-/* Hero = panggung yang nempel di layar (sticky) selama di-scroll.
-   Layout dasar di bawah ini untuk layar lebar dengan efek (.is-animated);
-   versi HP / "kurangi animasi" ada di .is-static. */
-.hero-scene {
+/* Muat 1 layar: ukuran judul & foto ikut tinggi layar (vh) supaya semuanya kelihatan tanpa scroll. */
+.hero {
   position: relative;
-}
-
-.hero-scene.is-animated {
-  height: 200vh; /* panjang scroll untuk seluruh efek (1 layar) */
-}
-
-.hero-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 92px 0 76px; /* atas: ruang navbar, bawah: ruang tombol Scroll Down */
   overflow: hidden;
 }
 
-/* Background dot grid sendiri (ikut zoom) */
-.hero-bg {
-  position: absolute;
-  inset: -12%;
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
-}
-
-/* Belakang: tulisan outline */
-.hero-back {
-  position: absolute;
-  inset: 0;
-  display: flex;
+.hero-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  pointer-events: none;
+  gap: 40px;
 }
 
-.hero-outline {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: clamp(90px, 17vw, 260px);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(20, 35, 75, 0.13);
-  white-space: nowrap;
-  user-select: none;
+/* --- Kiri: teks --- */
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 18px);
 }
 
-/* Tengah: kartu stack */
-.hero-mid {
-  position: absolute;
-  inset: 0;
-  max-width: 1200px;
-  margin: 0 auto;
-  pointer-events: none;
+.hero-title {
+  font-size: clamp(32px, min(4.2vw, 6.6vh), 58px);
+  line-height: 1.07;
+  margin: 0;
 }
 
-.float-card {
-  position: absolute;
-  translate: -50% -50%;
+.hero-meta {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--navy-2);
+  margin: 0;
+}
+
+.hero-desc {
+  margin: 0;
+  max-width: 520px;
+  font-size: clamp(15px, 2.1vh, 17.5px);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.hero-socials {
+  display: flex;
+  gap: 10px;
+}
+
+/* --- Kanan: foto + kartu + FULLSTACK --- */
+.hero-visual {
+  --ph: clamp(170px, 40vh, 380px); /* tinggi foto */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.photo-zone {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.card-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 16px;
+}
+
+.stack-card {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 16px 10px 12px;
+  gap: 8px;
+  padding: 9px 14px 9px 11px;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 10px 26px rgba(20, 35, 75, 0.12);
-  font: 600 14px var(--font-mono);
+  box-shadow: 0 8px 22px rgba(20, 35, 75, 0.1);
+  font: 600 13.5px var(--font-mono);
   color: var(--navy);
   white-space: nowrap;
 }
 
-/* Judul */
-.hero-title {
-  position: absolute;
-  z-index: 3;
-  top: calc(96px + 2vh);
-  left: 50%;
-  translate: -50% 0;
-  width: min(960px, 86vw);
-  text-align: center;
-  font-size: clamp(40px, 4.2vw, 62px);
-  line-height: 1.06;
-}
-
-/* Foto */
 .hero-photo {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+  position: relative;
 }
 
 .polaroid {
   margin: 0;
-  width: 380px;
   background: var(--white);
-  padding: 12px 12px 0;
+  padding: 10px 10px 0;
   border-radius: 8px;
-  box-shadow: 0 18px 40px rgba(20, 35, 75, 0.16);
-  transform: rotate(-2.5deg);
+  box-shadow: 0 16px 36px rgba(20, 35, 75, 0.15);
+  transform: rotate(-2deg);
 }
 
 .polaroid img {
   display: block;
-  width: 100%;
-  height: min(440px, 46vh);
+  height: var(--ph);
+  width: calc(var(--ph) * 0.8);
   object-fit: cover;
   object-position: top;
   border-radius: 4px;
@@ -350,107 +355,55 @@ a {
 .polaroid figcaption {
   display: flex;
   justify-content: space-between;
-  padding: 12px 4px 14px;
+  gap: 10px;
+  padding: 9px 3px 11px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .hero-cursor {
-  right: -36px;
-  bottom: 8%;
+  right: 14px;
+  bottom: 52px;
   animation: bob 3s ease-in-out infinite;
 }
 
-/* Kiri (nama + deskripsi) & kanan (tombol + sosmed) */
-.hero-side {
-  position: absolute;
-  z-index: 3;
-  top: 56%;
-  width: 300px;
+/* FULLSTACK: di bawah foto, nggak ketutup apa pun */
+.hero-outline {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(34px, min(6vw, 8.5vh), 92px);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(20, 35, 75, 0.28);
+  white-space: nowrap;
+  user-select: none;
 }
 
-.hero-left {
-  left: max(32px, calc(50% - 600px));
-}
-
-.hero-right {
-  right: max(32px, calc(50% - 600px));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 16px;
-}
-
-.hero-meta {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--navy-2);
-  margin: 0;
-}
-
-.hero-desc {
-  margin: 14px 0 0;
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--text);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.hero-socials {
-  display: flex;
-  gap: 10px;
-}
-
-/* Frame depan: navy menutup semua, kecuali jendela di tengah */
-.hero-frame {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-window {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 260px;
-  height: min(330px, 40vh);
-  translate: -50% -50%;
-  border-radius: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 0 250vmax var(--navy);
-}
-
-/* Tombol Scroll Down */
+/* --- Tombol Scroll Down --- */
 .scroll-cue {
   position: absolute;
-  z-index: 6;
   left: 50%;
-  bottom: 28px;
+  bottom: 16px;
   translate: -50% 0;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 8px 16px;
+  border: 1.5px solid rgba(20, 35, 75, 0.25);
   border-radius: 999px;
-  font: 500 13px var(--font-mono);
-  color: var(--white);
+  background: var(--white);
+  font: 600 13px var(--font-mono);
+  color: var(--navy);
   text-decoration: none;
+  box-shadow: 0 6px 18px rgba(20, 35, 75, 0.08);
   animation: cue-bounce 1.6s ease-in-out infinite;
 }
 
 .scroll-cue:hover {
-  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--navy);
 }
 
 @keyframes cue-bounce {
@@ -459,58 +412,148 @@ a {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(9px);
+    transform: translateY(-7px);
   }
 }
 
-/* --- Versi tanpa efek (HP, tablet, atau "kurangi animasi") --- */
-.hero-scene.is-static .hero-stage {
-  position: relative;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  padding: 130px 20px 72px;
-  text-align: center;
+/* --- HP & tablet: satu kolom --- */
+@media (max-width: 860px) {
+  .hero {
+    padding: 84px 0 64px;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+
+  /* isi kolom kiri dipecah supaya foto bisa nyelip di antara judul dan intro */
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-title {
+    order: 1;
+    font-size: clamp(26px, 7.4vw, 40px);
+  }
+
+  .hero-visual {
+    order: 2;
+    --ph: clamp(140px, 22vh, 260px);
+  }
+
+  .hero-meta {
+    order: 3;
+    font-size: 12.5px;
+  }
+
+  .hero-desc {
+    order: 4;
+    margin: 0 auto;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    order: 5;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .hero-socials {
+    order: 6;
+    justify-content: center;
+  }
+
+  .photo-zone {
+    gap: 8px;
+  }
+
+  .card-col {
+    gap: 10px;
+  }
+
+  .stack-card {
+    gap: 5px;
+    padding: 6px 9px 6px 7px;
+    font-size: 11px;
+    border-radius: 9px;
+  }
+
+  .stack-card img {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero-outline {
+    font-size: clamp(28px, 9vw, 54px);
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 14.5px;
+  }
+
+  .hero-socials .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .scroll-cue {
+    bottom: 12px;
+    padding: 6px 14px;
+    font-size: 12px;
+  }
 }
 
-.hero-scene.is-static .hero-mid,
-.hero-scene.is-static .hero-frame,
-.hero-scene.is-static .scroll-cue {
-  display: none;
-}
+/* HP dengan layar pendek (mis. iPhone SE 375×667): semua dirapatkan sedikit */
+@media (max-width: 860px) and (max-height: 740px) {
+  .hero {
+    padding: 74px 0 52px;
+  }
 
-.hero-scene.is-static .hero-title,
-.hero-scene.is-static .hero-photo,
-.hero-scene.is-static .hero-side {
-  position: relative;
-  top: auto;
-  left: auto;
-  right: auto;
-  translate: none;
-  width: min(100%, 640px);
-}
+  .hero-inner {
+    gap: 8px;
+  }
 
-.hero-scene.is-static .hero-photo {
-  display: flex;
-  justify-content: center;
-}
+  .hero-visual {
+    --ph: clamp(116px, 17vh, 200px);
+    gap: 10px;
+  }
 
-.hero-scene.is-static .polaroid {
-  width: min(100%, 340px);
-}
+  .hero-title {
+    font-size: clamp(22px, 6.4vw, 32px);
+  }
 
-.hero-scene.is-static .hero-right {
-  align-items: center;
-}
+  .hero-desc {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
 
-.hero-scene.is-static .hero-actions {
-  justify-content: center;
-}
+  .polaroid figcaption {
+    padding: 6px 2px 8px;
+    font-size: 10px;
+  }
 
-.hero-scene.is-static .hero-cursor {
-  right: 4%;
+  /* foto kecil: label kursor disembunyikan, nggak ada tempat tanpa nutupin muka / caption */
+  .hero-cursor {
+    display: none;
+  }
+
+  .hero-outline {
+    font-size: clamp(24px, 7.5vw, 40px);
+  }
+
+  .hero-actions .btn {
+    min-height: 42px;
+    padding: 9px 16px;
+  }
+
+  .scroll-cue {
+    bottom: 8px;
+  }
 }
 
 /* ============ Galeri ============ */

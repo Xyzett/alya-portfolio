@@ -13,11 +13,17 @@ function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);
 
   useEffect(() => {
+    // Simpan semua section yang sedang kena garis tengah layar, lalu pilih yang pertama.
+    // (Dulu cuma "yang terakhir masuk", jadi menu bisa nyangkut waktu scroll balik ke atas.)
+    const visible = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
         });
+        const first = ids.find((id) => visible.has(id));
+        if (first) setActive(first);
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
