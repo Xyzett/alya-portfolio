@@ -248,7 +248,6 @@ export default function Lanyard() {
         </div>
       </div>
 
-      <p className="lanyard-hint mono">tarik &amp; lempar kartunya · klik buat balik</p>
     </div>
   );
 }
