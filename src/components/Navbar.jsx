@@ -9,6 +9,7 @@ const links = [
   { id: "work", label: "Projects" },
   { id: "gallery", label: "Gallery" },
   { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
 ];
 
 // Menandai menu sesuai section yang sedang terlihat di layar
@@ -43,7 +44,7 @@ function useActiveSection(ids) {
 // section yang dipantau buat nentuin menu aktif. "experience" ada di dalam "about",
 // jadi ditaruh duluan biar menang waktu daftar pengalaman yang lagi di tengah layar.
 const ids = ["home", "experience", "about", "work", "stack", "gallery", "contact"];
-// Tech stack nggak punya menu sendiri: lanjutan Projects. Kontak juga nggak ada di menu.
+// Tech stack nggak punya menu sendiri: lanjutan Projects
 const alias = { stack: "work" };
 
 export default function Navbar() {

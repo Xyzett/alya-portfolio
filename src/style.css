@@ -2102,15 +2102,18 @@ main {
     font-size: 14px;
   }
 
+  /* 6 menu harus muat di layar HP: ukuran huruf ikut lebar layar */
   @media (max-width: 480px) {
     .nav {
       gap: 0;
-      padding: 5px;
+      padding: 4px;
+      max-width: calc(100vw - 12px);
     }
 
     .nav-link {
-      padding: 9px 10px;
-      font-size: 13px;
+      padding: 9px clamp(5px, 1.6vw, 8px);
+      font-size: clamp(11px, 3.15vw, 13px);
+      white-space: nowrap;
     }
   }
 
