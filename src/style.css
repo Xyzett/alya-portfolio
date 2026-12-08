@@ -194,6 +194,12 @@ a {
   box-shadow: 0 6px 24px rgba(20, 35, 75, 0.1);
 }
 
+/* biar judul nggak ketutup navbar waktu loncat dari menu */
+#experience,
+#gallery {
+  scroll-margin-top: 100px;
+}
+
 .nav-link {
   position: relative;
   padding: 11px 22px;
@@ -2094,6 +2100,18 @@ main {
   .nav-link {
     padding: 10px 14px;
     font-size: 14px;
+  }
+
+  @media (max-width: 480px) {
+    .nav {
+      gap: 0;
+      padding: 5px;
+    }
+
+    .nav-link {
+      padding: 9px 10px;
+      font-size: 13px;
+    }
   }
 
   /* Galeri jadi deretan foto yang bisa digeser ke samping */

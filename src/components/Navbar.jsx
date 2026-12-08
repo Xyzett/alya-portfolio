@@ -5,9 +5,10 @@ import { useIntroDone } from "./Motion.jsx";
 // Urutan menu sesuai permintaan; tujuan link tetap ke section yang sama
 const links = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About Me" },
-  { id: "work", label: "Portofolio" },
-  { id: "contact", label: "Kontak" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Projects" },
+  { id: "gallery", label: "Gallery" },
+  { id: "experience", label: "Experience" },
 ];
 
 // Menandai menu sesuai section yang sedang terlihat di layar
@@ -39,10 +40,11 @@ function useActiveSection(ids) {
   return active;
 }
 
-// urutan section di halaman (dipakai buat nentuin menu aktif)
-const ids = ["home", "about", "work", "stack", "gallery", "contact"];
-// Tech stack & galeri nggak punya menu sendiri: lanjutan Portofolio
-const alias = { stack: "work", gallery: "work" };
+// section yang dipantau buat nentuin menu aktif. "experience" ada di dalam "about",
+// jadi ditaruh duluan biar menang waktu daftar pengalaman yang lagi di tengah layar.
+const ids = ["home", "experience", "about", "work", "stack", "gallery", "contact"];
+// Tech stack nggak punya menu sendiri: lanjutan Projects. Kontak juga nggak ada di menu.
+const alias = { stack: "work" };
 
 export default function Navbar() {
   const active = useActiveSection(ids);

@@ -87,7 +87,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="exp">
+      <div className="exp" id="experience">
         {groups.map((g) => (
           <div key={g.title} className="exp-group">
             <Reveal as="h3" className="exp-title mono">
