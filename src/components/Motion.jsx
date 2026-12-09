@@ -131,9 +131,9 @@ export function Tilt({ children, className = "", max = 7 }) {
 /* Angka yang menghitung naik saat terlihat */
 // Angka ngitung dari 0. Mulai setelah `delay` (nunggu kartunya muncul), tiap angka baru meluncur naik.
 // Diulang lagi tiap kali di-scroll balik ke sini.
-export function CountUp({ to, duration = 1.6, delay = 0 }) {
+export function CountUp({ to, duration = 0.9, delay = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { amount: 0.6 });
+  const inView = useInView(ref, { amount: 0.4 });
   const [value, setValue] = useState(0);
 
   useEffect(() => {

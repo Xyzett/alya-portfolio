@@ -170,7 +170,7 @@ export default function About() {
           {stats.map((s, i) => (
             <Reveal key={s.label} className="stat" delay={350 + i * 120}>
               <strong>
-                <CountUp to={s.value} delay={0.55 + i * 0.12} />
+                <CountUp to={s.value} delay={0.15 + i * 0.08} />
               </strong>
               <span>{s.label}</span>
             </Reveal>
