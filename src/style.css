@@ -1259,15 +1259,14 @@ a {
   box-shadow: 0 0 0 6px rgba(20, 35, 75, 0.1);
 }
 
-/* item yang nggak aktif dibikin pudar, nyala lagi kalau di-hover */
+/* item yang nggak aktif dibikin pudar (aktif = yang di-hover, atau yang di tengah layar) */
 .tl-body {
   min-width: 0;
   opacity: 0.38;
   transition: opacity 0.35s;
 }
 
-.tl-item.is-active .tl-body,
-.tl-item:hover .tl-body {
+.tl-item.is-active .tl-body {
   opacity: 1;
 }
 

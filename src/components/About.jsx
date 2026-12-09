@@ -28,9 +28,9 @@ export function OrgLogo({ src, initials }) {
 }
 
 // Satu baris timeline: nomor + logo, nama tempat, periode, judul besar, keterangan + chip
-function TimelineItem({ n, active, logo, initials, org, title, sub, chip, period }) {
+function TimelineItem({ n, active, onHover, logo, initials, org, title, sub, chip, period }) {
   return (
-    <motion.li className={`tl-item ${active ? "is-active" : ""}`} variants={fadeUp}>
+    <motion.li className={`tl-item ${active ? "is-active" : ""}`} variants={fadeUp} onMouseEnter={onHover}>
       <span className="tl-num" aria-hidden="true">
         {n}
       </span>
@@ -56,7 +56,8 @@ function TimelineItem({ n, active, logo, initials, org, title, sub, chip, period
 // Item yang paling dekat ke tengah layar = aktif (nyala), sisanya pudar
 function Timeline({ title, items }) {
   const ref = useRef(null);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(0); // dari posisi scroll
+  const [hovered, setHovered] = useState(null); // dari kursor, menang kalau ada
 
   useEffect(() => {
     let raf = 0;
@@ -100,9 +101,10 @@ function Timeline({ title, items }) {
         whileInView="show"
         viewport={{ once: true, amount: 0.15 }}
         transition={{ staggerChildren: 0.12 }}
+        onMouseLeave={() => setHovered(null)}
       >
         {items.map(({ key, ...item }, i) => (
-          <TimelineItem key={key} n={i + 1} active={i === active} {...item} />
+          <TimelineItem key={key} n={i + 1} active={i === (hovered ?? active)} onHover={() => setHovered(i)} {...item} />
         ))}
       </motion.ol>
     </div>
