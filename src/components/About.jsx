@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { education, internships, organizations, projects, stack } from "../data.js";
 import Reveal from "./Reveal.jsx";
@@ -27,37 +27,126 @@ export function OrgLogo({ src, initials }) {
   );
 }
 
-function ExpItem({ logo, initials, title, detail, period }) {
+// Satu baris timeline: nomor + logo, nama tempat, periode, judul besar, keterangan + chip
+function TimelineItem({ n, active, logo, initials, org, title, sub, chip, period }) {
   return (
-    <motion.li className="exp-item" variants={fadeUp} whileHover={{ x: 4 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-      <OrgLogo src={logo} initials={initials} />
-      <div className="exp-text">
-        <strong>{title}</strong>
-        {detail && <span>{detail}</span>}
+    <motion.li className={`tl-item ${active ? "is-active" : ""}`} variants={fadeUp}>
+      <span className="tl-num" aria-hidden="true">
+        {n}
+      </span>
+      <div className="tl-body">
+        <div className="tl-head">
+          <OrgLogo src={logo} initials={initials} />
+          <strong className="tl-org">{org}</strong>
+          {period && <span className="tl-period mono">{period}</span>}
+        </div>
+        {title && <h4 className="tl-title">{title}</h4>}
+        {(sub || chip) && (
+          <p className="tl-sub">
+            {sub && <span>{sub}</span>}
+            {sub && chip && <span className="tl-dot" aria-hidden="true" />}
+            {chip && <span className="tl-chip">{chip}</span>}
+          </p>
+        )}
       </div>
-      {period && <span className="exp-period mono">{period}</span>}
     </motion.li>
   );
 }
 
-const groups = [
-  {
-    title: "Pendidikan",
-    items: education.map((e) => ({ key: e.school, logo: e.logo, initials: e.initials, title: e.school, detail: e.detail, period: e.period })),
-  },
-  {
-    title: "Pengalaman magang",
-    items: internships.map((m) => ({ key: m.company, logo: m.logo, initials: m.initials, title: m.company, detail: m.detail, period: m.period })),
-  },
-  {
-    title: "Organisasi",
-    items: organizations.map((o) => ({ key: o.name, logo: o.logo, initials: o.initials, title: o.name, detail: o.role, period: o.period })),
-  },
-];
+// Item yang paling dekat ke tengah layar = aktif (nyala), sisanya pudar
+function Timeline({ title, items }) {
+  const ref = useRef(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const els = ref.current?.querySelectorAll(".tl-item");
+      if (!els?.length) return;
+      const mid = innerHeight * 0.5;
+      let best = 0;
+      let bestDist = Infinity;
+      els.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.top + Math.min(r.height, 120) / 2 - mid);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      });
+      setActive(best);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div className="tl-group">
+      <SplitText as="h3" className="tl-heading" text={title} />
+      <motion.ol
+        ref={ref}
+        className="tl"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ staggerChildren: 0.12 }}
+      >
+        {items.map(({ key, ...item }, i) => (
+          <TimelineItem key={key} n={i + 1} active={i === active} {...item} />
+        ))}
+      </motion.ol>
+    </div>
+  );
+}
+
+const educationItems = education.map((e) => ({
+  key: e.school,
+  logo: e.logo,
+  initials: e.initials,
+  org: e.school,
+  title: e.title,
+  sub: e.place,
+  chip: e.level,
+  period: e.period,
+}));
+
+const experienceItems = internships.map((m) => ({
+  key: m.company,
+  logo: m.logo,
+  initials: m.initials,
+  org: m.company,
+  // posisi magang belum diisi = judulnya "Internship" dulu
+  title: m.role || "Internship",
+  sub: m.detail,
+  chip: m.role ? "Internship" : "",
+  period: m.period,
+}));
+
+const organizationItems = organizations.map((o) => ({
+  key: o.name,
+  logo: o.logo,
+  initials: o.initials,
+  org: o.name,
+  title: o.role,
+  sub: "",
+  chip: "Organization",
+  period: o.period,
+}));
 
 export default function About() {
   return (
     <section className="section container about" id="about">
+      <div className="about-top">
       <div className="about-lanyard">
         <Lanyard />
       </div>
@@ -87,26 +176,18 @@ export default function About() {
         </div>
       </div>
 
-      <div className="exp" id="experience">
-        {groups.map((g) => (
-          <div key={g.title} className="exp-group">
-            <Reveal as="h3" className="exp-title mono">
-              {g.title}
-            </Reveal>
-            <motion.ul
-              className="exp-list"
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ staggerChildren: 0.1 }}
-            >
-              {g.items.map(({ key, ...item }) => (
-                <ExpItem key={key} {...item} />
-              ))}
-            </motion.ul>
-          </div>
-        ))}
       </div>
+      </div>
+
+      {/* Pendidikan & organisasi kiri, pengalaman magang kanan */}
+      <div className="exp">
+        <div className="exp-col">
+          <Timeline title="Education" items={educationItems} />
+          <Timeline title="Organization" items={organizationItems} />
+        </div>
+        <div className="exp-col">
+          <Timeline title="Experience" items={experienceItems} />
+        </div>
       </div>
     </section>
   );

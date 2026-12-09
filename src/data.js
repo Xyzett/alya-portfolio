@@ -179,16 +179,20 @@ export const stack = [
 export const education = [
   {
     school: "Universitas Kebangsaan Republik Indonesia (UKRI)",
-    detail: "S1 Sistem Informasi",
+    title: "Sistem Informasi",
+    level: "S1",
+    place: "Bandung",
     period: "2023 – sekarang",
     logo: "/assets/logos/ukri.png",
     initials: "UKRI",
   },
 ];
 
+// role = posisi magang (kosong = tampil "Internship")
 export const internships = [
   {
     company: "PT Pilar Timur Teknologi",
+    role: "",
     detail: "Digital Oasis",
     period: "Sep – Nov 2026",
     logo: "/assets/logos/digital-oasis.png",
@@ -196,6 +200,7 @@ export const internships = [
   },
   {
     company: "Prodi Sistem Informasi UKRI",
+    role: "",
     detail: "Universitas Kebangsaan Republik Indonesia",
     period: "Sep – Des 2026",
     logo: "/assets/logos/prodi-si-ukri.png",
@@ -203,6 +208,7 @@ export const internships = [
   },
   {
     company: "PT Cipta Esensi Merenah",
+    role: "",
     detail: "",
     period: "Sep – Nov 2026",
     logo: "/assets/logos/cipta-esensi-merenah.png",

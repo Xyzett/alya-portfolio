@@ -8,7 +8,6 @@ const links = [
   { id: "about", label: "About" },
   { id: "work", label: "Projects" },
   { id: "gallery", label: "Gallery" },
-  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -41,9 +40,8 @@ function useActiveSection(ids) {
   return active;
 }
 
-// section yang dipantau buat nentuin menu aktif. "experience" ada di dalam "about",
-// jadi ditaruh duluan biar menang waktu daftar pengalaman yang lagi di tengah layar.
-const ids = ["home", "experience", "about", "work", "stack", "gallery", "contact"];
+// urutan section di halaman (dipakai buat nentuin menu aktif)
+const ids = ["home", "about", "work", "stack", "gallery", "contact"];
 // Tech stack nggak punya menu sendiri: lanjutan Projects
 const alias = { stack: "work" };
 
