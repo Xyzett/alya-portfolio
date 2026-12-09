@@ -26,7 +26,7 @@ export const projects = [
     title: "Smart Attendance ORMAWA",
     slug: "smart-attendance-ormawa",
     type: "fullstack",
-    role: "Fullstack developer",
+    role: "Fullstack Developer",
     image: "/assets/presensi-ormawa.png",
     tags: ["Laravel", "MySQL", "PHP", "JavaScript"],
     // summary = teks singkat di kartu; description = teks lengkap di halaman detail
@@ -56,7 +56,7 @@ export const projects = [
     title: "SI Koran Mandala",
     slug: "si-koran-mandala",
     type: "fullstack",
-    role: "Fullstack developer",
+    role: "Fullstack Developer",
     image: "/assets/korman.png",
     tags: ["PHP", "MySQL", "Docker", "Figma"],
     summary: "Sistem informasi untuk pengelolaan Koran Mandala, mencakup absensi redaksi, inventaris aset, dan pengelolaan bisnis.",
@@ -103,7 +103,7 @@ export const projects = [
     title: "Ayo Bantu Redesign",
     slug: "ayo-bantu-redesign",
     type: "uiux",
-    role: "UI/UX designer",
+    role: "UI/UX Designer",
     image: "/assets/ayo-bantu.png",
     tags: ["Figma", "UX Research", "Prototyping"],
     summary: "Redesain UI/UX aplikasi Ayo Bantu.",
@@ -192,7 +192,7 @@ export const education = [
 export const internships = [
   {
     company: "PT Pilar Timur Teknologi",
-    role: "",
+    role: "Fullstack Web Developer",
     detail: "Digital Oasis",
     period: "Sep – Nov 2026",
     logo: "/assets/logos/digital-oasis.png",
@@ -200,7 +200,7 @@ export const internships = [
   },
   {
     company: "Prodi Sistem Informasi UKRI",
-    role: "",
+    role: "Fullstack Web Developer",
     detail: "Universitas Kebangsaan Republik Indonesia",
     period: "Sep – Des 2026",
     logo: "/assets/logos/prodi-si-ukri.png",
@@ -208,7 +208,7 @@ export const internships = [
   },
   {
     company: "PT Cipta Esensi Merenah",
-    role: "",
+    role: "Fullstack Web Developer",
     detail: "",
     period: "Sep – Nov 2026",
     logo: "/assets/logos/cipta-esensi-merenah.png",
@@ -228,7 +228,7 @@ export const organizations = [
   {
     name: "Komdigi DPC PKS Solokanjeruk",
     role: "",
-    period: "",
+    period: "Jan 2026 – sekarang",
     logo: "/assets/logos/komdigi-pks.png",
     initials: "KD",
   },
