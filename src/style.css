@@ -2623,3 +2623,15 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* angka hitung naik di statistik About */
+.count-up {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-up > span {
+  display: inline-block;
+}

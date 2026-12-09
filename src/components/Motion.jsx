@@ -129,20 +129,38 @@ export function Tilt({ children, className = "", max = 7 }) {
 }
 
 /* Angka yang menghitung naik saat terlihat */
-export function CountUp({ to, duration = 1.4 }) {
+// Angka ngitung dari 0. Mulai setelah `delay` (nunggu kartunya muncul), tiap angka baru meluncur naik.
+// Diulang lagi tiap kali di-scroll balik ke sini.
+export function CountUp({ to, duration = 1.6, delay = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.8 });
+  const inView = useInView(ref, { amount: 0.6 });
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, { duration, ease, onUpdate: (v) => setValue(Math.round(v)) });
+    if (!inView) {
+      setValue(0);
+      return;
+    }
+    const controls = animate(0, to, {
+      duration,
+      delay,
+      ease: [0.25, 0.6, 0.35, 1],
+      onUpdate: (v) => setValue(Math.round(v)),
+    });
     return () => controls.stop();
-  }, [inView, to, duration]);
+  }, [inView, to, duration, delay]);
 
   return (
-    <span ref={ref} aria-label={String(to)}>
-      {value}
+    <span ref={ref} className="count-up" aria-label={String(to)}>
+      <motion.span
+        key={value}
+        aria-hidden="true"
+        initial={value ? { y: "0.45em", opacity: 0 } : false}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
+      >
+        {value}
+      </motion.span>
     </span>
   );
 }
